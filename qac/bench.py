@@ -248,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--case", help="Evaluate a single task ID (e.g. QAC-030)")
     ap.add_argument("--use-saved", action="store_true", help="Verify saved reference/optimized directories directly")
     ap.add_argument("--write-results", action="store_true", help="Write results/benchmark_report.json & BENCHMARK_RESULTS.md")
+    ap.add_argument("--output-dir", help="Custom directory to write benchmark_report.json & BENCHMARK_RESULTS.md")
     args = ap.parse_args(argv)
 
     solvers = ["baseline", "codesign"] if args.solver == "all" else [args.solver]
@@ -266,8 +267,8 @@ def main(argv: list[str] | None = None) -> int:
             f"mean_points={rep['mean_points']:.2f}/100 ({rep['elapsed_seconds']:.2f}s)"
         )
 
-    if args.write_results:
-        res_dir = REPO_ROOT / "results"
+    if args.write_results or args.output_dir:
+        res_dir = Path(args.output_dir) if args.output_dir else (REPO_ROOT / "results")
         res_dir.mkdir(parents=True, exist_ok=True)
         (res_dir / "benchmark_report.json").write_text(
             json.dumps({"reports": reports}, indent=2, ensure_ascii=False) + "\n",
