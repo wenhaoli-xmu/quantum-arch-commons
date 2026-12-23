@@ -1,0 +1,29 @@
+{
+  "id": "QAC-002",
+  "title": "Neutral-Atom Zoned Trap 2D AOD Shuttling Schedule for 8-Node Ring QAOA",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "origin_vqs_module": "services/gateway/vq_presets.json (sandwich:rb87) + catalog.py (_qaoa)",
+  "status": "open",
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 2601.406,
+  "current_best": 2601.406,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 1951.1,
+      "label": "Pair-batched shuttling"
+    },
+    {
+      "id": "M2",
+      "threshold": 1300.7,
+      "label": "Multi-pair parallel Rydberg zones"
+    },
+    {
+      "id": "M3",
+      "threshold": 887.3,
+      "label": "Dual-storage sandwich shuttle scheduling"
+    }
+  ]
+}

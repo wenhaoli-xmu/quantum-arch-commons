@@ -1,0 +1,41 @@
+name: Submit a newly posed problem
+description: Pose a new hardware-software co-design bottleneck directly from your ongoing quantum systems research.
+title: "[Newly posed problem] <short title>"
+labels: ["type:problem", "newly-posed", "needs-review"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Architecture Track
+      options:
+        - Superconducting Topology, Routing & Pulse Scheduling
+        - Neutral-Atom Zoned Compilation & AOD Shuttling
+        - Fault-Tolerant QEC Architecture & Magic-State Factories
+        - Hamiltonian / Variational / Fault-Tolerant Gate Synthesis
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Precise Statement & Hardware Constraints
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Baseline & What Has Been Tried
+      description: Report your current compiler/heuristic score and why existing passes do not close the gap.
+    validations:
+      required: true
+  - type: textarea
+    id: checker_design
+    attributes:
+      label: Machine Verification Specification
+    validations:
+      required: true
+  - type: textarea
+    id: contributors
+    attributes:
+      label: Contributors
+    validations:
+      required: true

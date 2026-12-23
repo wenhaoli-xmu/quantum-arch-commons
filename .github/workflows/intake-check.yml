@@ -1,0 +1,76 @@
+name: QuantumArch Commons CI & Automated Issue Intake
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  test-suite:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: pip install numpy pytest
+      - name: Run engine, baseline, SOTA & anti-cheat test suite
+        run: pytest -v
+
+  issue-intake:
+    if: >
+      github.event_name == 'issues' ||
+      (github.event_name == 'issue_comment' &&
+       (startsWith(github.event.comment.body, '/recheck') ||
+        startsWith(github.event.comment.body, '/claim') ||
+        startsWith(github.event.comment.body, '/review')))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: pip install numpy
+      - name: Run isolated intake verification
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          COMMENT_BODY: ${{ github.event.comment.body || '' }}
+          COMMENT_USER: ${{ github.event.comment.user.login || '' }}
+        run: |
+          python3 -m qac.intake --from-env --output-json /tmp/intake_result.json
+      - name: Post automated intake verdict & apply labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const res = JSON.parse(fs.readFileSync('/tmp/intake_result.json', 'utf8'));
+            if (res.comment) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: res.comment
+              });
+            }
+            if (res.add_labels && res.add_labels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                labels: res.add_labels
+              });
+            }

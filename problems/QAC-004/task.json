@@ -1,0 +1,29 @@
+{
+  "id": "QAC-004",
+  "title": "LiH (1.595 A) Active-Space Ground-State Synthesis on 4-Qubit Linear Chain",
+  "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+  "modality": "synthesis",
+  "origin_vqs_module": "services/gateway/examples/lih/ + services/gateway/chemistry.py",
+  "status": "open",
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 64,
+  "current_best": 64,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 16,
+      "label": "Half of textbook Trotterized UCCSD (<= 16 CX)"
+    },
+    {
+      "id": "M2",
+      "threshold": 10,
+      "label": "Compact symmetry-preserving ansatz (<= 10 CX)"
+    },
+    {
+      "id": "M3",
+      "threshold": 6,
+      "label": "Exact Schmidt + GF(2) linear-chain loader (<= 6 CX)"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Review a submitted solution
+description: Submit an expert or independent AI verification audit of a solution issue.
+title: "[QAC-<number>] Review of #<issue>: <verdict>"
+labels: ["type:solution-review"]
+body:
+  - type: input
+    id: target_issue
+    attributes:
+      label: Solution Issue Reviewed
+      placeholder: "#12 (QAC-004)"
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - confirmed (reproduced independently, no exploits, novelty verified)
+        - minor (valid certificate, minor documentation/citation fixes needed)
+        - gap (invalid assumption, exploit, or duplicates prior work)
+    validations:
+      required: true
+  - type: textarea
+    id: audit_report
+    attributes:
+      label: Detailed Audit Report
+    validations:
+      required: true

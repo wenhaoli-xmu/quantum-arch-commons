@@ -1,0 +1,29 @@
+{
+  "id": "QAC-006",
+  "title": "PSVKMA Hexapeptide Lattice Folding 7-Qubit Diagonal Phase Synthesis on 3x3 Grid",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "origin_vqs_module": "services/gateway/folding.py (case psvkma-7) + services/gateway/sc.py (sc-grid9)",
+  "status": "open",
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 708,
+  "current_best": 708,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 531,
+      "label": "25% CX reduction over unoptimized layout"
+    },
+    {
+      "id": "M2",
+      "threshold": 389,
+      "label": "Center-hub placement + CNOT commutation cancellation"
+    },
+    {
+      "id": "M3",
+      "threshold": 318,
+      "label": "Steiner parity tree synthesis frontier"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "molecule": "LiH (bond length 1.595 A), STO-3G CASCI(2,2) Jordan-Wigner 4 qubits",
+  "theta_s": -0.006752199474718315,
+  "theta_d": -0.02014935981937522,
+  "e_opt_ha": -7.8622855339271664,
+  "e_hartree_fock_ha": -7.8620238601271195,
+  "e_exact_active_space_ha": -7.862285533928166,
+  "required_accuracy_ha": 1e-05
+}

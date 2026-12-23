@@ -1,0 +1,35 @@
+name: Challenge a problem or checker
+description: Report a checker exploit (accepts invalid solutions), overly strict rejection, or inaccurate baseline record.
+title: "[Challenge] QAC-<number>: <one-line summary>"
+labels: ["type:challenge", "needs-review"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem ID
+      placeholder: "QAC-001"
+    validations:
+      required: true
+  - type: dropdown
+    id: challenge_type
+    attributes:
+      label: Challenge Type
+      options:
+        - checker accepts a physically invalid or semantically inequivalent submission (exploit)
+        - checker rejects a valid submission
+        - baseline record or milestone threshold is inaccurate
+        - problem statement has an ambiguity
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Reproduction Steps
+    validations:
+      required: true
+  - type: textarea
+    id: contributors
+    attributes:
+      label: Contributors (role: red-team)
+    validations:
+      required: true

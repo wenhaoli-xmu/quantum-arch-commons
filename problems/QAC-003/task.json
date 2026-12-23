@@ -1,0 +1,29 @@
+{
+  "id": "QAC-003",
+  "title": "Steane [[7,1,3]] Full X/Z Syndrome Extraction on Degree-3 Honeycomb-28 Lattice",
+  "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+  "modality": "qec",
+  "origin_vqs_module": "services/gateway/catalog.py (_steane) + services/gateway/sc.py (_honeycomb)",
+  "status": "open",
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 159,
+  "current_best": 159,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 135,
+      "label": "Compact Honeycomb cluster"
+    },
+    {
+      "id": "M2",
+      "threshold": 119,
+      "label": "Centralized shared-qubit + interleaved checks"
+    },
+    {
+      "id": "M3",
+      "threshold": 54,
+      "label": "Near-minimal SWAP syndrome schedule (<= 54 CX)"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "layout": {
+    "id": "sandwich:rb87",
+    "name": "Rb-87 Zoned Sandwich Architecture (Top/Bottom Storage + Central Entangle Zone)",
+    "profile": {
+      "gateGap_um": 2.0,
+      "maxGateDist_um": 2.5,
+      "rb_um": 4.3,
+      "rydbergIsolation_um": 10.0,
+      "aodSep_um": 2.0,
+      "moveSep_um": 1.5,
+      "accel_um_per_ms2": 11000.0,
+      "t1q_us": 5.0,
+      "tcz_us": 0.27,
+      "tTrans_us": 15.0,
+      "f1q": 0.9991,
+      "fcz": 0.995,
+      "ftrans": 0.999,
+      "T2_us": 1500.0
+    },
+    "zones": [
+      {
+        "id": "storage_top",
+        "type": "storage",
+        "x_min": 0.0,
+        "x_max": 52.0,
+        "y_min": 88.0,
+        "y_max": 112.0
+      },
+      {
+        "id": "entangle",
+        "type": "entangle",
+        "x_min": 0.0,
+        "x_max": 52.0,
+        "y_min": 40.0,
+        "y_max": 60.0
+      },
+      {
+        "id": "storage_bot",
+        "type": "storage",
+        "x_min": 0.0,
+        "x_max": 52.0,
+        "y_min": 0.0,
+        "y_max": 24.0
+      }
+    ]
+  },
+  "num_qubits": 8,
+  "required_cz_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      0
+    ]
+  ]
+}

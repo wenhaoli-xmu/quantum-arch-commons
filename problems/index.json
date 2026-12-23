@@ -1,0 +1,211 @@
+{
+  "platform": "QuantumArch Commons",
+  "version": "0.1.0",
+  "count": 6,
+  "tracks": [
+    {
+      "id": "superconducting",
+      "name": "Superconducting Topology, Routing & Pulse Scheduling"
+    },
+    {
+      "id": "neutral_atom",
+      "name": "Neutral-Atom Zoned Compilation & AOD Shuttling"
+    },
+    {
+      "id": "qec",
+      "name": "Fault-Tolerant QEC Architecture & Magic-State Factories"
+    },
+    {
+      "id": "synthesis",
+      "name": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis"
+    }
+  ],
+  "problems": [
+    {
+      "id": "QAC-001",
+      "title": "QFT-5 Routing & Pulse-Level Survival Fidelity on IBM Falcon-27 Heavy-Hex",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "origin_vqs_module": "services/gateway/catalog.py (_qft) + services/gateway/sc.py (ibm-falcon-27)",
+      "status": "open",
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.322159,
+      "current_best": 0.322159,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.37,
+          "label": "Beat linear SWAP routing"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.37,
+          "label": "Degree-3 hub embedding + layout permutation"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.42,
+          "label": "Frontier KAK / pulse-optimal synthesis"
+        }
+      ],
+      "package_dir": "problems/QAC-001",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-002",
+      "title": "Neutral-Atom Zoned Trap 2D AOD Shuttling Schedule for 8-Node Ring QAOA",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "origin_vqs_module": "services/gateway/vq_presets.json (sandwich:rb87) + catalog.py (_qaoa)",
+      "status": "open",
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 2601.406,
+      "current_best": 2601.406,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 1951.1,
+          "label": "Pair-batched shuttling"
+        },
+        {
+          "id": "M2",
+          "threshold": 1300.7,
+          "label": "Multi-pair parallel Rydberg zones"
+        },
+        {
+          "id": "M3",
+          "threshold": 887.3,
+          "label": "Dual-storage sandwich shuttle scheduling"
+        }
+      ],
+      "package_dir": "problems/QAC-002",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-003",
+      "title": "Steane [[7,1,3]] Full X/Z Syndrome Extraction on Degree-3 Honeycomb-28 Lattice",
+      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+      "modality": "qec",
+      "origin_vqs_module": "services/gateway/catalog.py (_steane) + services/gateway/sc.py (_honeycomb)",
+      "status": "open",
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 159,
+      "current_best": 159,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 135,
+          "label": "Compact Honeycomb cluster"
+        },
+        {
+          "id": "M2",
+          "threshold": 119,
+          "label": "Centralized shared-qubit + interleaved checks"
+        },
+        {
+          "id": "M3",
+          "threshold": 54,
+          "label": "Near-minimal SWAP syndrome schedule (<= 54 CX)"
+        }
+      ],
+      "package_dir": "problems/QAC-003",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-004",
+      "title": "LiH (1.595 A) Active-Space Ground-State Synthesis on 4-Qubit Linear Chain",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "origin_vqs_module": "services/gateway/examples/lih/ + services/gateway/chemistry.py",
+      "status": "open",
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 16,
+          "label": "Half of textbook Trotterized UCCSD (<= 16 CX)"
+        },
+        {
+          "id": "M2",
+          "threshold": 10,
+          "label": "Compact symmetry-preserving ansatz (<= 10 CX)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Exact Schmidt + GF(2) linear-chain loader (<= 6 CX)"
+        }
+      ],
+      "package_dir": "problems/QAC-004",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-005",
+      "title": "DPP-4 (3HAC) Pharmacophore Docking Permutation-Invariant QAOA Schedule (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "origin_vqs_module": "services/gateway/docking_clique.py (case 3hac)",
+      "status": "open",
+      "objective": "maximize",
+      "metric_name": "optimal_clique_probability",
+      "baseline_record": 0.002035,
+      "current_best": 0.002035,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.08,
+          "label": "20x over uniform random sampling (P_opt >= 0.08)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.19,
+          "label": "Multi-layer diabatic schedule"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.28,
+          "label": "High-concentration 4-layer QAOA"
+        }
+      ],
+      "package_dir": "problems/QAC-005",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-006",
+      "title": "PSVKMA Hexapeptide Lattice Folding 7-Qubit Diagonal Phase Synthesis on 3x3 Grid",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "origin_vqs_module": "services/gateway/folding.py (case psvkma-7) + services/gateway/sc.py (sc-grid9)",
+      "status": "open",
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 708,
+      "current_best": 708,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 531,
+          "label": "25% CX reduction over unoptimized layout"
+        },
+        {
+          "id": "M2",
+          "threshold": 389,
+          "label": "Center-hub placement + CNOT commutation cancellation"
+        },
+        {
+          "id": "M3",
+          "threshold": 318,
+          "label": "Steiner parity tree synthesis frontier"
+        }
+      ],
+      "package_dir": "problems/QAC-006",
+      "has_checker": true
+    }
+  ]
+}

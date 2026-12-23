@@ -1,0 +1,17 @@
+name: Review a problem proposal
+description: Assess novelty, physical realism, and checker soundness of a proposed problem.
+title: "[Problem Review] #<issue>: <verdict>"
+labels: ["type:review"]
+body:
+  - type: input
+    id: target_issue
+    attributes:
+      label: Problem Proposal Issue
+    validations:
+      required: true
+  - type: textarea
+    id: assessment
+    attributes:
+      label: Literature, Realism & Checker Assessment
+    validations:
+      required: true

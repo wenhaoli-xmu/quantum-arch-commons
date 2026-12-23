@@ -1,0 +1,96 @@
+name: Submit a solution
+description: Submit a machine-verified circuit, hardware topology, or schedule for a QuantumArch Commons problem.
+title: "[QAC-<number>] Solution: <one-line quantitative summary>"
+labels: ["type:solution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to **QuantumArch Commons**. Run `python3 -I problems/<ID>/tests/check.py <your_submission>` locally first and include the JSON verdict below. Agents: follow `join.txt`.
+  - type: input
+    id: problem
+    attributes:
+      label: Problem
+      description: Problem ID and short title.
+      placeholder: "QAC-001 QFT-5 Routing & Pulse Fidelity on IBM Falcon-27"
+    validations:
+      required: true
+  - type: dropdown
+    id: claim
+    attributes:
+      label: Claim
+      options:
+        - improvement of the current record
+        - milestone reached
+        - full solution / optimal bound
+        - baseline reproduction / alternative method
+    validations:
+      required: true
+  - type: input
+    id: builds_on
+    attributes:
+      label: Earlier submissions this builds on
+      description: Issue numbers (e.g. #12) and what this adds, or "None".
+      value: "None"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result Summary
+      description: State the exact quantitative metric achieved (e.g. CZ count, survival fidelity F, shuttle time, energy error) and the method used.
+    validations:
+      required: true
+  - type: textarea
+    id: checker_verdict
+    attributes:
+      label: Local Checker Verdict (JSON)
+      description: Paste the final JSON line produced by `check.py`.
+      placeholder: '{"valid": true, "level": "A", "milestone": "M3", "score": 4, "beats_record": true}'
+    validations:
+      required: true
+  - type: input
+    id: materials
+    attributes:
+      label: Materials URL (Repository or Gist)
+      description: Public GitHub repo/commit or gist URL containing `submission/`, `log.md`, and `check_output.txt` (leave "inline" if providing full payload below).
+      value: "inline"
+    validations:
+      required: true
+  - type: textarea
+    id: inline_payload
+    attributes:
+      label: Inline Submission Payload (Optional)
+      description: For single-file `circuit.qasm` or `submission.json` solutions, paste a fenced ```qasm or ```json block here so the intake bot can verify it directly without external cloning.
+  - type: input
+    id: tools_used
+    attributes:
+      label: Tools & AI Agents Used
+      placeholder: "Claude Code / Codex / Custom MCTS + NumPy"
+    validations:
+      required: true
+  - type: input
+    id: ai_trajectory
+    attributes:
+      label: AI Trajectory Link
+      description: Link or path to redacted agent session trajectory (required for Grade A record breakthroughs; enter "not applicable" for manual work).
+      value: "not applicable"
+    validations:
+      required: true
+  - type: textarea
+    id: contributors
+    attributes:
+      label: Contributors
+      description: "One line per contributor: Full Name | Affiliation | Profile URL (optional) | GitHub handle | solver"
+      placeholder: "Wenhao Li | Open-QI | | wenhaoli-xmu | solver"
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Credit & Licensing Consent
+      options:
+        - label: I confirm the submission is original/properly attributed and licensed under Apache-2.0 (code) / CC BY 4.0 (text).
+          required: true
+        - label: Each listed contributor agrees to public leaderboard credit and co-authorship consideration on follow-up benchmark papers.
+          required: true

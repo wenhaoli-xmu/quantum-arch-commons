@@ -1,0 +1,48 @@
+name: Submit a problem
+description: Propose an open quantum computing architecture problem backed by published literature.
+title: "[New problem] <short title>"
+labels: ["type:problem", "needs-review"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Architecture Track
+      options:
+        - Superconducting Topology, Routing & Pulse Scheduling
+        - Neutral-Atom Zoned Compilation & AOD Shuttling
+        - Fault-Tolerant QEC Architecture & Magic-State Factories
+        - Hamiltonian / Variational / Fault-Tolerant Gate Synthesis
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Precise Problem Statement
+      description: Self-contained mathematical & hardware specification, allowed gate set, and exact objective metric.
+    validations:
+      required: true
+  - type: textarea
+    id: best_known
+    attributes:
+      label: Published Record to Beat
+      description: Current best published bound or baseline compiler score, with paper DOI/arXiv URL.
+    validations:
+      required: true
+  - type: textarea
+    id: checker_design
+    attributes:
+      label: How Submissions Are Machine-Checked
+      description: Describe the certificate format and exact polynomial-time / bounded-qubit verification check (including anti-cheat invariants).
+    validations:
+      required: true
+  - type: input
+    id: materials
+    attributes:
+      label: Prototype Task Package / Checker Link (Optional)
+  - type: textarea
+    id: contributors
+    attributes:
+      label: Contributors
+      placeholder: "Full Name | Affiliation | Profile URL | GitHub handle | proposer"
+    validations:
+      required: true

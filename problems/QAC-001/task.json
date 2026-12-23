@@ -1,0 +1,29 @@
+{
+  "id": "QAC-001",
+  "title": "QFT-5 Routing & Pulse-Level Survival Fidelity on IBM Falcon-27 Heavy-Hex",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "origin_vqs_module": "services/gateway/catalog.py (_qft) + services/gateway/sc.py (ibm-falcon-27)",
+  "status": "open",
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.322159,
+  "current_best": 0.322159,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.37,
+      "label": "Beat linear SWAP routing"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.37,
+      "label": "Degree-3 hub embedding + layout permutation"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.42,
+      "label": "Frontier KAK / pulse-optimal synthesis"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "QAC-005",
+  "title": "DPP-4 (3HAC) Pharmacophore Docking Permutation-Invariant QAOA Schedule (p <= 4)",
+  "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+  "modality": "synthesis",
+  "origin_vqs_module": "services/gateway/docking_clique.py (case 3hac)",
+  "status": "open",
+  "objective": "maximize",
+  "metric_name": "optimal_clique_probability",
+  "baseline_record": 0.002035,
+  "current_best": 0.002035,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.08,
+      "label": "20x over uniform random sampling (P_opt >= 0.08)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.19,
+      "label": "Multi-layer diabatic schedule"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.28,
+      "label": "High-concentration 4-layer QAOA"
+    }
+  ]
+}
