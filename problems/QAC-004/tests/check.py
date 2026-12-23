@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-
-import json
+import json, sys
 from pathlib import Path
-import sys
-
-import numpy as np
 
 PKG_ROOT = Path(__file__).resolve().parent.parent
 for cand in (PKG_ROOT, PKG_ROOT.parent.parent):
@@ -13,9 +9,8 @@ for cand in (PKG_ROOT, PKG_ROOT.parent.parent):
         sys.path.insert(0, str(cand))
         break
 
-from qac.qasm import circuit_stats, expectation_value, parse_pauli_hamiltonian, parse_qasm, simulate_statevector
-
-SECTOR_INDICES = [3, 6, 9, 12]
+from qac.qasm import check_routed_unitary_equivalence, parse_qasm
+from qac.sc_arch import NATIVE_GATES, evaluate_sc_circuit
 
 
 def main() -> int:
@@ -24,72 +19,49 @@ def main() -> int:
         return 1
     sub_dir = Path(sys.argv[1])
     qasm_file = sub_dir / "circuit.qasm"
+    meta_file = sub_dir / "submission.json"
     if not qasm_file.is_file():
         print(json.dumps({"valid": False, "error": "Missing circuit.qasm"}))
         return 0
 
-    terms = parse_pauli_hamiltonian((PKG_ROOT / "files/lih_observable.txt").read_text(encoding="utf-8"))
-    ref = json.loads((PKG_ROOT / "files/lih_reference_values.json").read_text(encoding="utf-8"))
     task = json.loads((PKG_ROOT / "task.json").read_text(encoding="utf-8"))
+    target = parse_qasm((PKG_ROOT / "files/target.qasm").read_text(encoding="utf-8"))
+    hw = json.loads((PKG_ROOT / "files/hardware.json").read_text(encoding="utf-8"))
+    meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.is_file() else {}
+    init_l = meta.get("initial_layout", list(range(target.num_qubits)))
+    fin_l = meta.get("final_layout", init_l)
 
     try:
-        circ = parse_qasm(qasm_file.read_text(encoding="utf-8"))
-        if circ.num_qubits != 4:
-            raise ValueError(f"Circuit must declare exactly 4 qubits (got {circ.num_qubits})")
-        for idx, op in enumerate(circ.ops):
-            if op.name in ("barrier", "measure"):
-                continue
-            if op.name == "reset" or len(op.qubits) > 2:
-                raise ValueError(f"Disallowed op {op.name!r} at #{idx}")
-            if len(op.qubits) == 2 and abs(op.qubits[0] - op.qubits[1]) != 1:
-                raise ValueError(f"Op #{idx} on {op.qubits} violates linear-chain 0-1-2-3 connectivity")
-        state = simulate_statevector(circ, ignore_measurements=True)
-        energy = expectation_value(state, terms)
+        routed = parse_qasm(qasm_file.read_text(encoding="utf-8"))
+        sc_m = evaluate_sc_circuit(routed, hw, allowed_gates=NATIVE_GATES, include_readout=False)
+        eq_ok, proc_fid, msg = check_routed_unitary_equivalence(target, routed, init_l, fin_l, tol=1e-7)
     except Exception as exc:
         print(json.dumps({"valid": False, "error": str(exc)}))
         return 0
 
-    flat = state.reshape(-1)
-    sector_prob = float(np.sum(np.abs(flat[SECTOR_INDICES]) ** 2))
-    if sector_prob < 1.0 - 1e-6:
-        print(json.dumps({
-            "valid": False,
-            "error": f"Particle/spin sector symmetry violated: sector_prob={sector_prob:.8f} < 0.999999",
-        }))
+    if not eq_ok:
+        print(json.dumps({"valid": False, "error": f"Unitary equivalence failed: {msg}", "process_fidelity": proc_fid}))
         return 0
 
-    exact_e = float(ref["e_exact_active_space_ha"])
-    err_ha = abs(energy - exact_e)
-    tol_ha = float(ref["required_accuracy_ha"])
-    if err_ha > tol_ha:
-        print(json.dumps({
-            "valid": False,
-            "error": f"Energy error {err_ha:.3e} Ha exceeds threshold {tol_ha:.1e} Ha (E={energy:.8f})",
-            "energy_ha": energy,
-        }))
-        return 0
-
-    stats = circuit_stats(circ)
-    score = int(stats["two_qubit_gates"])
-    baseline = int(task["baseline_record"])
-    beats = score < baseline
+    score = round(sc_m["fidelity"], 6)
+    baseline = float(task["baseline_record"])
+    beats = score > baseline + 1e-6
     ms_hit = None
-    for ms in task["milestones"]:
-        if score <= int(ms["threshold"]):
-            ms_hit = ms["id"]
+    for m in task["milestones"]:
+        if score >= float(m["threshold"]) - 1e-9:
+            ms_hit = m["id"]
     level = "A" if ms_hit == "M3" else ("B" if beats else "C")
-
     print(json.dumps({
         "valid": True,
-        "problem": "QAC-004",
+        "problem": task["id"],
         "score": score,
-        "metric": "two_qubit_gates",
+        "metric": "survival_fidelity",
         "beats_record": beats,
         "milestone": ms_hit,
         "level": level,
-        "energy_ha": round(energy, 10),
-        "energy_error_ha": float(f"{err_ha:.3e}"),
-        "depth": stats["depth"],
+        "cz_gates": sc_m["two_q_gates"],
+        "duration_ns": sc_m["duration_ns"],
+        "process_fidelity": round(proc_fid, 10),
     }))
     return 0
 

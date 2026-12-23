@@ -1,0 +1,31 @@
+{
+  "id": "QAC-040",
+  "title": "High-Concurrency Payment Allocation 8-Qubit Business QUBO QAOA (p <= 4)",
+  "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+  "modality": "synthesis",
+  "task_type": "ising_qaoa_codesign",
+  "origin_vqs_module": "finance.py (business_qubo case concurrency)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "maximize",
+  "metric_name": "ground_state_probability",
+  "baseline_record": 0.001956,
+  "current_best": 0.001956,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.143168,
+      "label": "Tier-1 improvement (0.143168)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.284379,
+      "label": "Tier-2 co-design (0.284379)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.405418,
+      "label": "Frontier target (0.405418)"
+    }
+  ]
+}

@@ -131,6 +131,15 @@
     </header>
 
     <div class="stats" id="statsBar"></div>
+
+    <h2>Full-40 Unified General Solver Benchmark (<code>python3 -m qac.bench</code>)</h2>
+    <table>
+      <thead>
+        <tr><th>General Solver / Agent</th><th>Split</th><th>Valid Pass Rate</th><th>Beats Baseline</th><th>Superconducting</th><th>Neutral-Atom</th><th>QEC</th><th>Chem/Biomed/Fin</th><th>Mean Points</th></tr>
+      </thead>
+      <tbody id="benchBody"></tbody>
+    </table>
+    <h2 style="margin-top:32px;">Browse All 40 Architecture Problems</h2>
     <div class="filters" id="filterBar"></div>
     <div class="grid" id="problemGrid"></div>
 
@@ -145,10 +154,26 @@
 
   <script>
     async function boot() {
-      const [idx, contrib] = await Promise.all([
+      const [idx, contrib, bench] = await Promise.all([
         fetch('../problems/index.json').then(r => r.json()),
-        fetch('../problems/contributions.json').then(r => r.json())
+        fetch('../problems/contributions.json').then(r => r.json()),
+        fetch('../results/benchmark_report.json').then(r => r.ok ? r.json() : {reports: []}).catch(() => ({reports: []}))
       ]);
+      const bReps = bench.reports || [];
+      document.getElementById('benchBody').innerHTML = bReps.map(r => {
+        const bt = r.by_track || {};
+        return `<tr>
+          <td><code>${r.solver}</code></td>
+          <td>${r.split}</td>
+          <td>${r.valid_count}/${r.num_tasks} (${Math.round(r.pass_rate*100)}%)</td>
+          <td>${r.beats_baseline_count}/${r.num_tasks}</td>
+          <td>${(bt.superconducting?.mean_points ?? 0).toFixed(1)}</td>
+          <td>${(bt.neutral_atom?.mean_points ?? 0).toFixed(1)}</td>
+          <td>${(bt.qec?.mean_points ?? 0).toFixed(1)}</td>
+          <td>${(bt.synthesis?.mean_points ?? 0).toFixed(1)}</td>
+          <td><strong style="color:var(--accent)">${r.mean_points.toFixed(2)} / 100</strong></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="9">Run <code>python3 -m qac.bench --solver all --write-results</code> to populate.</td></tr>';
       const probs = idx.problems || [];
       const sols = Object.values(contrib.solutions || {});
       const sotaCount = sols.filter(s => s.beats_record).length;
@@ -161,14 +186,14 @@
       ].map(([n, l]) => `<div class="stat-card"><div class="stat-num">${n}</div><div class="stat-lbl">${l}</div></div>`).join('');
 
       let activeTrack = 'all';
-      const tracks = [{id: 'all', name: 'All Tracks'}, ...(idx.tracks || [])];
+      const tracks = [{id: 'all', name: `All (${probs.length})`}, {id: 'lite', name: `Lite-${idx.lite_count || 20}`}, ...(idx.tracks || [])];
       const render = () => {
         document.getElementById('filterBar').innerHTML = tracks.map(t =>
           `<button class="pill ${activeTrack === t.id ? 'active' : ''}" data-t="${t.id}">${t.name}</button>`
         ).join('');
         document.querySelectorAll('.pill').forEach(b => b.onclick = () => { activeTrack = b.dataset.t; render(); });
 
-        const shown = activeTrack === 'all' ? probs : probs.filter(p => p.modality === activeTrack);
+        const shown = activeTrack === 'all' ? probs : (activeTrack === 'lite' ? probs.filter(p => p.in_lite) : probs.filter(p => p.modality === activeTrack));
         document.getElementById('problemGrid').innerHTML = shown.map(p => `
           <div class="card">
             <div class="card-top">

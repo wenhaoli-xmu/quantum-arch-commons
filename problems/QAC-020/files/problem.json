@@ -1,0 +1,75 @@
+{
+  "layout": {
+    "id": "top:rb87c",
+    "name": "VisualQuantum top:rb87c Neutral-Atom Architecture",
+    "profile": {
+      "gateGap_um": 2.0,
+      "maxGateDist_um": 2.5,
+      "rb_um": 4.3,
+      "rydbergIsolation_um": 10.0,
+      "aodSep_um": 2.0,
+      "moveSep_um": 1.5,
+      "accel_um_per_ms2": 11000.0,
+      "t1q_us": 5.0,
+      "tcz_us": 0.27,
+      "tTrans_us": 15.0,
+      "f1q": 0.999,
+      "fcz": 0.99,
+      "ftrans": 0.998,
+      "T2_us": 1000.0
+    },
+    "zones": [
+      {
+        "id": "entangle_0",
+        "type": "entangle",
+        "x_min": -3.0,
+        "x_max": 53.0,
+        "y_min": 49.0,
+        "y_max": 65.0
+      },
+      {
+        "id": "storage_1",
+        "type": "storage",
+        "x_min": -2.0,
+        "x_max": 54.0,
+        "y_min": -3.0,
+        "y_max": 15.0
+      }
+    ]
+  },
+  "num_qubits": 8,
+  "required_cz_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "QAC-022",
+  "title": "8-Qubit Random Matching Benchmark (12 CZ) on sandwich:h25",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "task_type": "atom_aod_shuttling",
+  "origin_vqs_module": "vq_presets.json (sandwich:h25) x time_build.py",
+  "status": "open",
+  "in_lite": false,
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 4085.084,
+  "current_best": 4085.084,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 3665.532,
+      "label": "Tier-1 improvement (3665.532)"
+    },
+    {
+      "id": "M2",
+      "threshold": 3245.98,
+      "label": "Tier-2 co-design (3245.98)"
+    },
+    {
+      "id": "M3",
+      "threshold": 2886.364,
+      "label": "Frontier target (2886.364)"
+    }
+  ]
+}

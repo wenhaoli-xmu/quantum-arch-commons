@@ -1,0 +1,31 @@
+{
+  "id": "QAC-036",
+  "title": "Yeast tRNA-Phe (1EHZ) 8-Qubit Tertiary Base-Pairing QAOA (p <= 4)",
+  "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+  "modality": "synthesis",
+  "task_type": "ising_qaoa_codesign",
+  "origin_vqs_module": "macromolecules.py (case trna)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "maximize",
+  "metric_name": "ground_state_probability",
+  "baseline_record": 0.000277,
+  "current_best": 0.000277,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.173338,
+      "label": "Tier-1 improvement (0.173338)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.3464,
+      "label": "Tier-2 co-design (0.3464)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.494738,
+      "label": "Frontier target (0.494738)"
+    }
+  ]
+}

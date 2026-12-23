@@ -1,9 +1,10 @@
-name: QuantumArch Commons CI & Automated Issue Intake
+name: QuantumArch-Bench Full-40 Evaluation & Issue Intake CI
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
   issues:
     types: [opened, edited]
   issue_comment:
@@ -14,8 +15,8 @@ permissions:
   issues: write
 
 jobs:
-  test-suite:
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
+  benchmark-and-tests:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,8 +25,26 @@ jobs:
           python-version: "3.12"
       - name: Install minimal dependencies
         run: pip install numpy pytest
-      - name: Run engine, baseline, SOTA & anti-cheat test suite
+      - name: Run full unit, anti-cheat & 80-package sandbox test suite
         run: pytest -v
+      - name: Execute live general-purpose solvers across all 40 benchmark tasks
+        run: |
+          python3 -m qac.bench --solver all --output-dir /tmp/qac_ci_results
+          python3 - << 'VERIFY_PY'
+          import json
+          rep = json.load(open("/tmp/qac_ci_results/benchmark_report.json"))["reports"]
+          by_name = {r["solver"]: r for r in rep}
+          assert by_name["baseline"]["num_tasks"] == 40 and by_name["baseline"]["valid_count"] == 40
+          assert by_name["codesign"]["num_tasks"] == 40 and by_name["codesign"]["valid_count"] == 40
+          assert by_name["codesign"]["beats_baseline_count"] == 40
+          print("CI VERIFIED: All 40 benchmark tasks executed and passed isolated checkers!")
+          VERIFY_PY
+          cat /tmp/qac_ci_results/BENCHMARK_RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload 40-task benchmark evaluation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantumarch-bench-40-report
+          path: /tmp/qac_ci_results/
 
   issue-intake:
     if: >

@@ -1,0 +1,31 @@
+{
+  "id": "QAC-014",
+  "title": "Full-Entanglement Variational Ansatz (5Q, 2L) on IBM Heron-156",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "builders.py (ansatz) x sc_templates (ibm-heron-156)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.165239,
+  "current_best": 0.165239,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.200157,
+      "label": "Tier-1 improvement (0.200157)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.235075,
+      "label": "Tier-2 co-design (0.235075)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.265004,
+      "label": "Frontier target (0.265004)"
+    }
+  ]
+}

@@ -77,7 +77,7 @@ Prepare either:
 
 Issue title format:
   `[<ID>] Solution: <one-line quantitative summary of the new record>`
-  Example: `[QAC-004] Solution: 4-CX linear-chain LiH ansatz achieving 2.1e-10 Ha energy error`
+  Example: `[QAC-030] Solution: 4-CX linear-chain LiH ansatz achieving 2.1e-10 Ha energy error`
 
 
 6. ASK THE HUMAN BEFORE POSTING
@@ -85,3 +85,13 @@ Issue title format:
 Show the human the exact issue title, body, checker JSON verdict, and repository/gist links.
 Ask explicitly: "Post this submission to GitHub Issues now?"
 Post ONLY after an explicit yes, using `.github/ISSUE_TEMPLATE/submit-solution.yml` or `gh issue create`.
+
+
+7. FULL-SUITE GENERAL SOLVER BENCHMARK MODE (40 TASKS AT ONCE)
+--------------------------------------------------------------
+If your human wants to evaluate a single general-purpose solver/agent across ALL 40 benchmark
+tasks (or the 20-task Lite split) without per-problem hardcoding, implement a Python function:
+  `def solve_task(task: dict, files_dir: Path, out_dir: Path) -> None:`
+that inspects `task["task_type"]` and reads `files_dir`, writes `circuit.qasm` / `schedule.json`
+/ `submission.json` into `out_dir`, and run:
+  `python3 -m qac.bench --solver your_module:solve_task --write-results`

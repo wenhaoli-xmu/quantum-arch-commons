@@ -1,0 +1,31 @@
+{
+  "id": "QAC-013",
+  "title": "Random Clifford+T Benchmark (6Q, Depth 5) on 3x3 Grid-9",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "builders.py (randcirc) x sc.py (grid-9)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.289736,
+  "current_best": 0.289736,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.440011,
+      "label": "Tier-1 improvement (0.440011)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.590287,
+      "label": "Tier-2 co-design (0.590287)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.719094,
+      "label": "Frontier target (0.719094)"
+    }
+  ]
+}

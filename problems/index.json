@@ -1,7 +1,8 @@
 {
-  "platform": "QuantumArch Commons",
-  "version": "0.1.0",
-  "count": 6,
+  "platform": "QuantumArch Commons & Bench",
+  "version": "0.2.0",
+  "count": 40,
+  "lite_count": 20,
   "tracks": [
     {
       "id": "superconducting",
@@ -23,30 +24,32 @@
   "problems": [
     {
       "id": "QAC-001",
-      "title": "QFT-5 Routing & Pulse-Level Survival Fidelity on IBM Falcon-27 Heavy-Hex",
+      "title": "QFT-5 on IBM Falcon-27 Heavy-Hex",
       "track": "Superconducting Topology, Routing & Pulse Scheduling",
       "modality": "superconducting",
-      "origin_vqs_module": "services/gateway/catalog.py (_qft) + services/gateway/sc.py (ibm-falcon-27)",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qft) x sc_templates (ibm-falcon-27)",
       "status": "open",
+      "in_lite": true,
       "objective": "maximize",
       "metric_name": "survival_fidelity",
-      "baseline_record": 0.322159,
-      "current_best": 0.322159,
+      "baseline_record": 0.286812,
+      "current_best": 0.286812,
       "milestones": [
         {
           "id": "M1",
-          "threshold": 0.37,
-          "label": "Beat linear SWAP routing"
+          "threshold": 0.317316,
+          "label": "Tier-1 improvement (0.317316)"
         },
         {
           "id": "M2",
-          "threshold": 0.37,
-          "label": "Degree-3 hub embedding + layout permutation"
+          "threshold": 0.34782,
+          "label": "Tier-2 co-design (0.34782)"
         },
         {
           "id": "M3",
-          "threshold": 0.42,
-          "label": "Frontier KAK / pulse-optimal synthesis"
+          "threshold": 0.373967,
+          "label": "Frontier target (0.373967)"
         }
       ],
       "package_dir": "problems/QAC-001",
@@ -54,30 +57,32 @@
     },
     {
       "id": "QAC-002",
-      "title": "Neutral-Atom Zoned Trap 2D AOD Shuttling Schedule for 8-Node Ring QAOA",
-      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
-      "modality": "neutral_atom",
-      "origin_vqs_module": "services/gateway/vq_presets.json (sandwich:rb87) + catalog.py (_qaoa)",
+      "title": "QFT-6 on IBM Eagle-127 Heavy-Hex",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qft) x sc_templates (ibm-eagle-127)",
       "status": "open",
-      "objective": "minimize",
-      "metric_name": "total_time_us",
-      "baseline_record": 2601.406,
-      "current_best": 2601.406,
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.093681,
+      "current_best": 0.093681,
       "milestones": [
         {
           "id": "M1",
-          "threshold": 1951.1,
-          "label": "Pair-batched shuttling"
+          "threshold": 0.104439,
+          "label": "Tier-1 improvement (0.104439)"
         },
         {
           "id": "M2",
-          "threshold": 1300.7,
-          "label": "Multi-pair parallel Rydberg zones"
+          "threshold": 0.115198,
+          "label": "Tier-2 co-design (0.115198)"
         },
         {
           "id": "M3",
-          "threshold": 887.3,
-          "label": "Dual-storage sandwich shuttle scheduling"
+          "threshold": 0.124419,
+          "label": "Frontier target (0.124419)"
         }
       ],
       "package_dir": "problems/QAC-002",
@@ -85,30 +90,32 @@
     },
     {
       "id": "QAC-003",
-      "title": "Steane [[7,1,3]] Full X/Z Syndrome Extraction on Degree-3 Honeycomb-28 Lattice",
-      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
-      "modality": "qec",
-      "origin_vqs_module": "services/gateway/catalog.py (_steane) + services/gateway/sc.py (_honeycomb)",
+      "title": "Ring-6 MaxCut QAOA (p=2) on IBM Heron-156",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qaoa) x sc_templates (ibm-heron-156)",
       "status": "open",
-      "objective": "minimize",
-      "metric_name": "two_qubit_gates",
-      "baseline_record": 159,
-      "current_best": 159,
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.112126,
+      "current_best": 0.112126,
       "milestones": [
         {
           "id": "M1",
-          "threshold": 135,
-          "label": "Compact Honeycomb cluster"
+          "threshold": 0.178299,
+          "label": "Tier-1 improvement (0.178299)"
         },
         {
           "id": "M2",
-          "threshold": 119,
-          "label": "Centralized shared-qubit + interleaved checks"
+          "threshold": 0.244472,
+          "label": "Tier-2 co-design (0.244472)"
         },
         {
           "id": "M3",
-          "threshold": 54,
-          "label": "Near-minimal SWAP syndrome schedule (<= 54 CX)"
+          "threshold": 0.301192,
+          "label": "Frontier target (0.301192)"
         }
       ],
       "package_dir": "problems/QAC-003",
@@ -116,30 +123,32 @@
     },
     {
       "id": "QAC-004",
-      "title": "LiH (1.595 A) Active-Space Ground-State Synthesis on 4-Qubit Linear Chain",
-      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
-      "modality": "synthesis",
-      "origin_vqs_module": "services/gateway/examples/lih/ + services/gateway/chemistry.py",
+      "title": "QFT-6 on IBM Nighthawk-120 Square Grid",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qft) x sc_templates (ibm-nighthawk-120)",
       "status": "open",
-      "objective": "minimize",
-      "metric_name": "two_qubit_gates",
-      "baseline_record": 64,
-      "current_best": 64,
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.093681,
+      "current_best": 0.093681,
       "milestones": [
         {
           "id": "M1",
-          "threshold": 16,
-          "label": "Half of textbook Trotterized UCCSD (<= 16 CX)"
+          "threshold": 0.14657,
+          "label": "Tier-1 improvement (0.14657)"
         },
         {
           "id": "M2",
-          "threshold": 10,
-          "label": "Compact symmetry-preserving ansatz (<= 10 CX)"
+          "threshold": 0.199459,
+          "label": "Tier-2 co-design (0.199459)"
         },
         {
           "id": "M3",
-          "threshold": 6,
-          "label": "Exact Schmidt + GF(2) linear-chain loader (<= 6 CX)"
+          "threshold": 0.244793,
+          "label": "Frontier target (0.244793)"
         }
       ],
       "package_dir": "problems/QAC-004",
@@ -147,30 +156,32 @@
     },
     {
       "id": "QAC-005",
-      "title": "DPP-4 (3HAC) Pharmacophore Docking Permutation-Invariant QAOA Schedule (p <= 4)",
-      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
-      "modality": "synthesis",
-      "origin_vqs_module": "services/gateway/docking_clique.py (case 3hac)",
+      "title": "Ring-7 MaxCut QAOA (p=1) on Google Sycamore-53",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qaoa) x sc_templates (google-sycamore-53)",
       "status": "open",
+      "in_lite": true,
       "objective": "maximize",
-      "metric_name": "optimal_clique_probability",
-      "baseline_record": 0.002035,
-      "current_best": 0.002035,
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.649304,
+      "current_best": 0.649304,
       "milestones": [
         {
           "id": "M1",
-          "threshold": 0.08,
-          "label": "20x over uniform random sampling (P_opt >= 0.08)"
+          "threshold": 0.689281,
+          "label": "Tier-1 improvement (0.689281)"
         },
         {
           "id": "M2",
-          "threshold": 0.19,
-          "label": "Multi-layer diabatic schedule"
+          "threshold": 0.729257,
+          "label": "Tier-2 co-design (0.729257)"
         },
         {
           "id": "M3",
-          "threshold": 0.28,
-          "label": "High-concentration 4-layer QAOA"
+          "threshold": 0.763523,
+          "label": "Frontier target (0.763523)"
         }
       ],
       "package_dir": "problems/QAC-005",
@@ -178,11 +189,1102 @@
     },
     {
       "id": "QAC-006",
+      "title": "QFT-6 on Google Willow-105 Rotated Grid",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qft) x sc_templates (google-willow-105)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.112327,
+      "current_best": 0.112327,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.171331,
+          "label": "Tier-1 improvement (0.171331)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.230335,
+          "label": "Tier-2 co-design (0.230335)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.28091,
+          "label": "Frontier target (0.28091)"
+        }
+      ],
+      "package_dir": "problems/QAC-006",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-007",
+      "title": "QFT-4 on IQM Adonis-5 Star Topology",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qft) x sc_templates (iqm-adonis-5)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.478162,
+      "current_best": 0.478162,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.515793,
+          "label": "Tier-1 improvement (0.515793)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.553424,
+          "label": "Tier-2 co-design (0.553424)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.585679,
+          "label": "Frontier target (0.585679)"
+        }
+      ],
+      "package_dir": "problems/QAC-007",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-008",
+      "title": "Ring-6 MaxCut QAOA (p=2) on IQM Garnet-20",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qaoa) x sc_templates (iqm-garnet-20)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.147085,
+      "current_best": 0.147085,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.200685,
+          "label": "Tier-1 improvement (0.200685)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.254286,
+          "label": "Tier-2 co-design (0.254286)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.300229,
+          "label": "Frontier target (0.300229)"
+        }
+      ],
+      "package_dir": "problems/QAC-008",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-009",
+      "title": "GHZ-7 Coherent Preparation on IQM Emerald-54",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_ghz) x sc_templates (iqm-emerald-54)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.852921,
+      "current_best": 0.852921,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.880214,
+          "label": "Tier-1 improvement (0.880214)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.907506,
+          "label": "Tier-2 co-design (0.907506)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.9309,
+          "label": "Frontier target (0.9309)"
+        }
+      ],
+      "package_dir": "problems/QAC-009",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-010",
+      "title": "QPE-5 (4-Bit Phase Estimation) on Degree-3 Honeycomb-28",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_qpe) x sc.py (_honeycomb)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.206352,
+      "current_best": 0.206352,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.240704,
+          "label": "Tier-1 improvement (0.240704)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.275057,
+          "label": "Tier-2 co-design (0.275057)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.304502,
+          "label": "Frontier target (0.304502)"
+        }
+      ],
+      "package_dir": "problems/QAC-010",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-011",
+      "title": "Bernstein-Vazirani-7 Oracle Routing on IBM Falcon-27",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_bv) x sc_templates (ibm-falcon-27)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.258137,
+      "current_best": 0.258137,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.449656,
+          "label": "Tier-1 improvement (0.449656)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.641174,
+          "label": "Tier-2 co-design (0.641174)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.805333,
+          "label": "Frontier target (0.805333)"
+        }
+      ],
+      "package_dir": "problems/QAC-011",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-012",
+      "title": "Deferred-Measurement Teleportation on 1D Line-12",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "catalog.py (_teleport) x sc.py (line-12)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.683032,
+      "current_best": 0.683032,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.758198,
+          "label": "Tier-1 improvement (0.758198)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.833365,
+          "label": "Tier-2 co-design (0.833365)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.897793,
+          "label": "Frontier target (0.897793)"
+        }
+      ],
+      "package_dir": "problems/QAC-012",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-013",
+      "title": "Random Clifford+T Benchmark (6Q, Depth 5) on 3x3 Grid-9",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "builders.py (randcirc) x sc.py (grid-9)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.289736,
+      "current_best": 0.289736,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.440011,
+          "label": "Tier-1 improvement (0.440011)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.590287,
+          "label": "Tier-2 co-design (0.590287)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.719094,
+          "label": "Frontier target (0.719094)"
+        }
+      ],
+      "package_dir": "problems/QAC-013",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-014",
+      "title": "Full-Entanglement Variational Ansatz (5Q, 2L) on IBM Heron-156",
+      "track": "Superconducting Topology, Routing & Pulse Scheduling",
+      "modality": "superconducting",
+      "task_type": "sc_unitary_routing",
+      "origin_vqs_module": "builders.py (ansatz) x sc_templates (ibm-heron-156)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "survival_fidelity",
+      "baseline_record": 0.165239,
+      "current_best": 0.165239,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.200157,
+          "label": "Tier-1 improvement (0.200157)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.235075,
+          "label": "Tier-2 co-design (0.235075)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.265004,
+          "label": "Frontier target (0.265004)"
+        }
+      ],
+      "package_dir": "problems/QAC-014",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-015",
+      "title": "8-Node Ring QAOA AOD Shuttling on sandwich:rb87",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (sandwich:rb87) x time_build.py",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 2708.296,
+      "current_best": 2708.296,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 2129.4779,
+          "label": "Tier-1 improvement (2129.4779)"
+        },
+        {
+          "id": "M2",
+          "threshold": 1550.6598,
+          "label": "Tier-2 co-design (1550.6598)"
+        },
+        {
+          "id": "M3",
+          "threshold": 1054.53,
+          "label": "Frontier target (1054.53)"
+        }
+      ],
+      "package_dir": "problems/QAC-015",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-016",
+      "title": "8-Node Ring QAOA AOD Shuttling on three:rb87",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (three:rb87) x time_build.py",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 2727.923,
+      "current_best": 2727.923,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 2144.54685,
+          "label": "Tier-1 improvement (2144.54685)"
+        },
+        {
+          "id": "M2",
+          "threshold": 1561.1707,
+          "label": "Tier-2 co-design (1561.1707)"
+        },
+        {
+          "id": "M3",
+          "threshold": 1061.134,
+          "label": "Frontier target (1061.134)"
+        }
+      ],
+      "package_dir": "problems/QAC-016",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-017",
+      "title": "8-Qubit Binary-Tree GHZ Shuttling on lukin25:rb87",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (lukin25:rb87) x time_build.py",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 2563.686,
+      "current_best": 2563.686,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 2054.7923,
+          "label": "Tier-1 improvement (2054.7923)"
+        },
+        {
+          "id": "M2",
+          "threshold": 1545.8986,
+          "label": "Tier-2 co-design (1545.8986)"
+        },
+        {
+          "id": "M3",
+          "threshold": 1109.704,
+          "label": "Frontier target (1109.704)"
+        }
+      ],
+      "package_dir": "problems/QAC-017",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-018",
+      "title": "6-Qubit All-to-All QFT Pair Schedule (15 CZ) on sandwich:rb87",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (sandwich:rb87) x time_build.py",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 5117.961,
+      "current_best": 5117.961,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 4727.151,
+          "label": "Tier-1 improvement (4727.151)"
+        },
+        {
+          "id": "M2",
+          "threshold": 4336.341,
+          "label": "Tier-2 co-design (4336.341)"
+        },
+        {
+          "id": "M3",
+          "threshold": 4001.361,
+          "label": "Frontier target (4001.361)"
+        }
+      ],
+      "package_dir": "problems/QAC-018",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-019",
+      "title": "8-Qubit 3D Hypercube Graph (12 CZ) on full:rb87",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (full:rb87) x time_build.py",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 4118.338,
+      "current_best": 4118.338,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 3560.1538,
+          "label": "Tier-1 improvement (3560.1538)"
+        },
+        {
+          "id": "M2",
+          "threshold": 3001.9696,
+          "label": "Tier-2 co-design (3001.9696)"
+        },
+        {
+          "id": "M3",
+          "threshold": 2523.526,
+          "label": "Frontier target (2523.526)"
+        }
+      ],
+      "package_dir": "problems/QAC-019",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-020",
+      "title": "8-Node Ring QAOA on Conservative top:rb87c (T2=1.0 ms)",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (top:rb87c) x time_build.py",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 2727.923,
+      "current_best": 2727.923,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 2144.54685,
+          "label": "Tier-1 improvement (2144.54685)"
+        },
+        {
+          "id": "M2",
+          "threshold": 1561.1707,
+          "label": "Tier-2 co-design (1561.1707)"
+        },
+        {
+          "id": "M3",
+          "threshold": 1061.134,
+          "label": "Frontier target (1061.134)"
+        }
+      ],
+      "package_dir": "problems/QAC-020",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-021",
+      "title": "5-Qubit Side-Zone Horizontal AOD Shuttling on side:rb87",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (side:rb87) x time_build.py",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 1814.846,
+      "current_best": 1814.846,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 1558.5165,
+          "label": "Tier-1 improvement (1558.5165)"
+        },
+        {
+          "id": "M2",
+          "threshold": 1302.187,
+          "label": "Tier-2 co-design (1302.187)"
+        },
+        {
+          "id": "M3",
+          "threshold": 1082.476,
+          "label": "Frontier target (1082.476)"
+        }
+      ],
+      "package_dir": "problems/QAC-021",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-022",
+      "title": "8-Qubit Random Matching Benchmark (12 CZ) on sandwich:h25",
+      "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+      "modality": "neutral_atom",
+      "task_type": "atom_aod_shuttling",
+      "origin_vqs_module": "vq_presets.json (sandwich:h25) x time_build.py",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "total_time_us",
+      "baseline_record": 4085.084,
+      "current_best": 4085.084,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 3665.532,
+          "label": "Tier-1 improvement (3665.532)"
+        },
+        {
+          "id": "M2",
+          "threshold": 3245.98,
+          "label": "Tier-2 co-design (3245.98)"
+        },
+        {
+          "id": "M3",
+          "threshold": 2886.364,
+          "label": "Frontier target (2886.364)"
+        }
+      ],
+      "package_dir": "problems/QAC-022",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-023",
+      "title": "Distance-3 Bit-Flip Repetition Code Syndrome Round on IBM Falcon-27",
+      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+      "modality": "qec",
+      "task_type": "qec_syndrome_mapping",
+      "origin_vqs_module": "catalog.py (bit_flip_rep_3) x sc_templates (ibm-falcon-27)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 22,
+      "current_best": 22,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 16,
+          "label": "Tier-1 improvement (16)"
+        },
+        {
+          "id": "M2",
+          "threshold": 9,
+          "label": "Tier-2 co-design (9)"
+        },
+        {
+          "id": "M3",
+          "threshold": 4,
+          "label": "Frontier target (4)"
+        }
+      ],
+      "package_dir": "problems/QAC-023",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-024",
+      "title": "Distance-5 Bit-Flip Repetition Code Syndrome Round on Honeycomb-28",
+      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+      "modality": "qec",
+      "task_type": "qec_syndrome_mapping",
+      "origin_vqs_module": "catalog.py (bit_flip_rep_5) x sc_templates (sc-hex28)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 68,
+      "current_best": 68,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 47,
+          "label": "Tier-1 improvement (47)"
+        },
+        {
+          "id": "M2",
+          "threshold": 26,
+          "label": "Tier-2 co-design (26)"
+        },
+        {
+          "id": "M3",
+          "threshold": 8,
+          "label": "Frontier target (8)"
+        }
+      ],
+      "package_dir": "problems/QAC-024",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-025",
+      "title": "Distance-4 Phase-Flip Repetition Code Syndrome Round on 3x3 Grid-9",
+      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+      "modality": "qec",
+      "task_type": "qec_syndrome_mapping",
+      "origin_vqs_module": "catalog.py (phase_flip_rep_4) x sc_templates (sc-grid9)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 60,
+      "current_best": 60,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 41,
+          "label": "Tier-1 improvement (41)"
+        },
+        {
+          "id": "M2",
+          "threshold": 22,
+          "label": "Tier-2 co-design (22)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-025",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-026",
+      "title": "Steane [[7,1,3]] Full X/Z Syndrome Extraction on Degree-3 Honeycomb-28",
+      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+      "modality": "qec",
+      "task_type": "qec_syndrome_mapping",
+      "origin_vqs_module": "catalog.py (steane_7_1_3) x sc_templates (sc-hex28)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 237,
+      "current_best": 237,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 179,
+          "label": "Tier-1 improvement (179)"
+        },
+        {
+          "id": "M2",
+          "threshold": 122,
+          "label": "Tier-2 co-design (122)"
+        },
+        {
+          "id": "M3",
+          "threshold": 72,
+          "label": "Frontier target (72)"
+        }
+      ],
+      "package_dir": "problems/QAC-026",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-027",
+      "title": "Rotated Surface Code (d=3) Z-Plaquette Syndrome Round on Google Sycamore-53",
+      "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+      "modality": "qec",
+      "task_type": "qec_syndrome_mapping",
+      "origin_vqs_module": "catalog.py (surface_3_z_round) x sc_templates (google-sycamore-53)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 165,
+      "current_best": 165,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 112,
+          "label": "Tier-1 improvement (112)"
+        },
+        {
+          "id": "M2",
+          "threshold": 60,
+          "label": "Tier-2 co-design (60)"
+        },
+        {
+          "id": "M3",
+          "threshold": 15,
+          "label": "Frontier target (15)"
+        }
+      ],
+      "package_dir": "problems/QAC-027",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-028",
+      "title": "H2 Equilibrium (0.735 A) Linear-Chain Ground-State Synthesis",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "chem_active_space_synthesis",
+      "origin_vqs_module": "examples/chemistry/h2.json (r=0.735)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 44,
+          "label": "Tier-1 improvement (44)"
+        },
+        {
+          "id": "M2",
+          "threshold": 23,
+          "label": "Tier-2 co-design (23)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-028",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-029",
+      "title": "H2 Stretched Dissociation (2.4 A) Strong-Correlation Synthesis",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "chem_active_space_synthesis",
+      "origin_vqs_module": "examples/chemistry/h2.json (r=2.4)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 44,
+          "label": "Tier-1 improvement (44)"
+        },
+        {
+          "id": "M2",
+          "threshold": 23,
+          "label": "Tier-2 co-design (23)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-029",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-030",
+      "title": "LiH Battery Molecule Equilibrium (1.595 A) Linear-Chain Synthesis",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "chem_active_space_synthesis",
+      "origin_vqs_module": "examples/chemistry/lih.json (r=1.595)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 44,
+          "label": "Tier-1 improvement (44)"
+        },
+        {
+          "id": "M2",
+          "threshold": 23,
+          "label": "Tier-2 co-design (23)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-030",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-031",
+      "title": "LiH Stretched Polar Bond (3.5 A) Linear-Chain Synthesis",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "chem_active_space_synthesis",
+      "origin_vqs_module": "examples/chemistry/lih.json (r=3.5)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 44,
+          "label": "Tier-1 improvement (44)"
+        },
+        {
+          "id": "M2",
+          "threshold": 23,
+          "label": "Tier-2 co-design (23)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-031",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-032",
+      "title": "Ethylene C2H4 Planar (0 deg) Pi-Bond Linear-Chain Synthesis",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "chem_active_space_synthesis",
+      "origin_vqs_module": "examples/chemistry/ethylene.json (r=0)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 44,
+          "label": "Tier-1 improvement (44)"
+        },
+        {
+          "id": "M2",
+          "threshold": 23,
+          "label": "Tier-2 co-design (23)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-032",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-033",
+      "title": "Ethylene C2H4 Twisted Barrier (85 deg) Diradical Linear-Chain Synthesis",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "chem_active_space_synthesis",
+      "origin_vqs_module": "examples/chemistry/ethylene.json (r=85)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "minimize",
+      "metric_name": "two_qubit_gates",
+      "baseline_record": 64,
+      "current_best": 64,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 44,
+          "label": "Tier-1 improvement (44)"
+        },
+        {
+          "id": "M2",
+          "threshold": 23,
+          "label": "Tier-2 co-design (23)"
+        },
+        {
+          "id": "M3",
+          "threshold": 6,
+          "label": "Frontier target (6)"
+        }
+      ],
+      "package_dir": "problems/QAC-033",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-034",
+      "title": "SARS-CoV-2 Mpro (8SKH) 6-Qubit Pharmacophore Docking QAOA (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "ising_qaoa_codesign",
+      "origin_vqs_module": "docking_clique.py (case 8skh)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "ground_state_probability",
+      "baseline_record": 0.005369,
+      "current_best": 0.005369,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.143379,
+          "label": "Tier-1 improvement (0.143379)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.281388,
+          "label": "Tier-2 co-design (0.281388)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.399682,
+          "label": "Frontier target (0.399682)"
+        }
+      ],
+      "package_dir": "problems/QAC-034",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-035",
+      "title": "DPP-4 (3HAC) 8-Qubit Pharmacophore Docking QAOA (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "ising_qaoa_codesign",
+      "origin_vqs_module": "docking_clique.py (case 3hac)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "ground_state_probability",
+      "baseline_record": 0.001242,
+      "current_best": 0.001242,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.064861,
+          "label": "Tier-1 improvement (0.064861)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.12848,
+          "label": "Tier-2 co-design (0.12848)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.18301,
+          "label": "Frontier target (0.18301)"
+        }
+      ],
+      "package_dir": "problems/QAC-035",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-036",
+      "title": "Yeast tRNA-Phe (1EHZ) 8-Qubit Tertiary Base-Pairing QAOA (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "ising_qaoa_codesign",
+      "origin_vqs_module": "macromolecules.py (case trna)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "ground_state_probability",
+      "baseline_record": 0.000277,
+      "current_best": 0.000277,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.173338,
+          "label": "Tier-1 improvement (0.173338)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.3464,
+          "label": "Tier-2 co-design (0.3464)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.494738,
+          "label": "Frontier target (0.494738)"
+        }
+      ],
+      "package_dir": "problems/QAC-036",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-037",
+      "title": "Abl Kinase - Imatinib (2HYY) 8-Qubit DFG-Out Pocket QAOA (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "ising_qaoa_codesign",
+      "origin_vqs_module": "macromolecules.py (case imatinib)",
+      "status": "open",
+      "in_lite": false,
+      "objective": "maximize",
+      "metric_name": "ground_state_probability",
+      "baseline_record": 0.000627,
+      "current_best": 0.000627,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.152332,
+          "label": "Tier-1 improvement (0.152332)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.304037,
+          "label": "Tier-2 co-design (0.304037)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.43407,
+          "label": "Frontier target (0.43407)"
+        }
+      ],
+      "package_dir": "problems/QAC-037",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-038",
+      "title": "FXR - Tropifexor (7D42) 36->7 Persistency-Reduced Pocket QAOA (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "ising_qaoa_codesign",
+      "origin_vqs_module": "biomed.py (fxr persistency_reduce)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "ground_state_probability",
+      "baseline_record": 0.00144,
+      "current_best": 0.00144,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.162968,
+          "label": "Tier-1 improvement (0.162968)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.324496,
+          "label": "Tier-2 co-design (0.324496)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.462948,
+          "label": "Frontier target (0.462948)"
+        }
+      ],
+      "package_dir": "problems/QAC-038",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-039",
       "title": "PSVKMA Hexapeptide Lattice Folding 7-Qubit Diagonal Phase Synthesis on 3x3 Grid",
       "track": "Superconducting Topology, Routing & Pulse Scheduling",
       "modality": "superconducting",
-      "origin_vqs_module": "services/gateway/folding.py (case psvkma-7) + services/gateway/sc.py (sc-grid9)",
+      "task_type": "grid_diagonal_phase",
+      "origin_vqs_module": "folding.py (case psvkma-7) x sc.py (sc-grid9)",
       "status": "open",
+      "in_lite": true,
       "objective": "minimize",
       "metric_name": "two_qubit_gates",
       "baseline_record": 708,
@@ -190,21 +1292,54 @@
       "milestones": [
         {
           "id": "M1",
-          "threshold": 531,
-          "label": "25% CX reduction over unoptimized layout"
+          "threshold": 615,
+          "label": "Tier-1 improvement (615)"
         },
         {
           "id": "M2",
-          "threshold": 389,
-          "label": "Center-hub placement + CNOT commutation cancellation"
+          "threshold": 522,
+          "label": "Tier-2 co-design (522)"
         },
         {
           "id": "M3",
-          "threshold": 318,
-          "label": "Steiner parity tree synthesis frontier"
+          "threshold": 442,
+          "label": "Frontier target (442)"
         }
       ],
-      "package_dir": "problems/QAC-006",
+      "package_dir": "problems/QAC-039",
+      "has_checker": true
+    },
+    {
+      "id": "QAC-040",
+      "title": "High-Concurrency Payment Allocation 8-Qubit Business QUBO QAOA (p <= 4)",
+      "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+      "modality": "synthesis",
+      "task_type": "ising_qaoa_codesign",
+      "origin_vqs_module": "finance.py (business_qubo case concurrency)",
+      "status": "open",
+      "in_lite": true,
+      "objective": "maximize",
+      "metric_name": "ground_state_probability",
+      "baseline_record": 0.001956,
+      "current_best": 0.001956,
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": 0.143168,
+          "label": "Tier-1 improvement (0.143168)"
+        },
+        {
+          "id": "M2",
+          "threshold": 0.284379,
+          "label": "Tier-2 co-design (0.284379)"
+        },
+        {
+          "id": "M3",
+          "threshold": 0.405418,
+          "label": "Frontier target (0.405418)"
+        }
+      ],
+      "package_dir": "problems/QAC-040",
       "has_checker": true
     }
   ]

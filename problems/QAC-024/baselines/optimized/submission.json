@@ -1,0 +1,28 @@
+{
+  "initial_data": [
+    1,
+    7,
+    9,
+    3,
+    11
+  ],
+  "initial_ancilla": [
+    0,
+    8,
+    2,
+    4
+  ],
+  "final_data": [
+    1,
+    7,
+    9,
+    3,
+    11
+  ],
+  "final_ancilla": [
+    0,
+    8,
+    2,
+    4
+  ]
+}

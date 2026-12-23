@@ -31,7 +31,7 @@ class QuantumEngineTests(unittest.TestCase):
             safe_eval_angle("__import__('os').system('echo pwned')")
 
     def test_qft_matches_exact_discrete_fourier_transform_matrix(self):
-        qft5 = parse_qasm((REPO_ROOT / "problems/QAC-001/files/target_qft5.qasm").read_text(encoding="utf-8"))
+        qft5 = parse_qasm((REPO_ROOT / "problems/QAC-001/files/target.qasm").read_text(encoding="utf-8"))
         u_qft = circuit_unitary(qft5)
         # Note: our MSB convention has wire 0 as MSB (weight 16) and wire 4 as LSB (weight 1),
         # while VQS's _qft treats q[0] as LSB (`q[0] 是最低位`). Bit-reversing indices maps MSB <-> LSB!
@@ -61,13 +61,13 @@ class QuantumEngineTests(unittest.TestCase):
         )
 
     def test_lih_hartree_fock_and_uccsd_energies_match_pyscf_reference(self):
-        terms = parse_pauli_hamiltonian(
-            (REPO_ROOT / "problems/QAC-004/files/lih_observable.txt").read_text(encoding="utf-8")
-        )
+        import json as _json
+        mol = _json.loads((REPO_ROOT / "problems/QAC-030/files/molecule.json").read_text(encoding="utf-8"))
+        terms = parse_pauli_hamiltonian(mol["observable"])
         hf_state = simulate_statevector(parse_qasm("OPENQASM 2.0; qreg q[4]; x q[0]; x q[1];"))
         self.assertAlmostEqual(expectation_value(hf_state, terms), -7.8620238601, places=8)
 
-        uccsd_qasm = (REPO_ROOT / "problems/QAC-004/baselines/reference_uccsd/circuit.qasm").read_text(encoding="utf-8")
+        uccsd_qasm = (REPO_ROOT / "problems/QAC-030/baselines/reference/circuit.qasm").read_text(encoding="utf-8")
         uccsd_state = simulate_statevector(parse_qasm(uccsd_qasm))
         self.assertAlmostEqual(expectation_value(uccsd_state, terms), -7.8622855339, places=8)
 

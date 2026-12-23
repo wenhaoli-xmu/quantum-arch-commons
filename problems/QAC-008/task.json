@@ -1,0 +1,31 @@
+{
+  "id": "QAC-008",
+  "title": "Ring-6 MaxCut QAOA (p=2) on IQM Garnet-20",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_qaoa) x sc_templates (iqm-garnet-20)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.147085,
+  "current_best": 0.147085,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.200685,
+      "label": "Tier-1 improvement (0.200685)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.254286,
+      "label": "Tier-2 co-design (0.254286)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.300229,
+      "label": "Frontier target (0.300229)"
+    }
+  ]
+}

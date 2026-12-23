@@ -1,0 +1,31 @@
+{
+  "id": "QAC-037",
+  "title": "Abl Kinase - Imatinib (2HYY) 8-Qubit DFG-Out Pocket QAOA (p <= 4)",
+  "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+  "modality": "synthesis",
+  "task_type": "ising_qaoa_codesign",
+  "origin_vqs_module": "macromolecules.py (case imatinib)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "ground_state_probability",
+  "baseline_record": 0.000627,
+  "current_best": 0.000627,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.152332,
+      "label": "Tier-1 improvement (0.152332)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.304037,
+      "label": "Tier-2 co-design (0.304037)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.43407,
+      "label": "Frontier target (0.43407)"
+    }
+  ]
+}

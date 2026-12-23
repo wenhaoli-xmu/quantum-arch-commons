@@ -1,0 +1,31 @@
+{
+  "id": "QAC-016",
+  "title": "8-Node Ring QAOA AOD Shuttling on three:rb87",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "task_type": "atom_aod_shuttling",
+  "origin_vqs_module": "vq_presets.json (three:rb87) x time_build.py",
+  "status": "open",
+  "in_lite": false,
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 2727.923,
+  "current_best": 2727.923,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 2144.54685,
+      "label": "Tier-1 improvement (2144.54685)"
+    },
+    {
+      "id": "M2",
+      "threshold": 1561.1707,
+      "label": "Tier-2 co-design (1561.1707)"
+    },
+    {
+      "id": "M3",
+      "threshold": 1061.134,
+      "label": "Frontier target (1061.134)"
+    }
+  ]
+}

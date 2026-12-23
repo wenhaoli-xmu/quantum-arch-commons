@@ -1,0 +1,31 @@
+{
+  "id": "QAC-025",
+  "title": "Distance-4 Phase-Flip Repetition Code Syndrome Round on 3x3 Grid-9",
+  "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+  "modality": "qec",
+  "task_type": "qec_syndrome_mapping",
+  "origin_vqs_module": "catalog.py (phase_flip_rep_4) x sc_templates (sc-grid9)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 60,
+  "current_best": 60,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 41,
+      "label": "Tier-1 improvement (41)"
+    },
+    {
+      "id": "M2",
+      "threshold": 22,
+      "label": "Tier-2 co-design (22)"
+    },
+    {
+      "id": "M3",
+      "threshold": 6,
+      "label": "Frontier target (6)"
+    }
+  ]
+}

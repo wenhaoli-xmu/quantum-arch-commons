@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-
-import json
+import json, sys
 from pathlib import Path
-import sys
 
 PKG_ROOT = Path(__file__).resolve().parent.parent
 for cand in (PKG_ROOT, PKG_ROOT.parent.parent):
@@ -23,23 +21,20 @@ def main() -> int:
     qasm_file = sub_dir / "circuit.qasm"
     meta_file = sub_dir / "submission.json"
     if not qasm_file.is_file():
-        print(json.dumps({"valid": False, "error": "Missing circuit.qasm in submission directory"}))
+        print(json.dumps({"valid": False, "error": "Missing circuit.qasm"}))
         return 0
 
-    meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.is_file() else {}
-    init_layout = meta.get("initial_layout", [0, 1, 2, 3, 4])
-    final_layout = meta.get("final_layout", init_layout)
-
-    target = parse_qasm((PKG_ROOT / "files/target_qft5.qasm").read_text(encoding="utf-8"))
-    hw = json.loads((PKG_ROOT / "files/hardware_ibm_falcon_27.json").read_text(encoding="utf-8"))
     task = json.loads((PKG_ROOT / "task.json").read_text(encoding="utf-8"))
+    target = parse_qasm((PKG_ROOT / "files/target.qasm").read_text(encoding="utf-8"))
+    hw = json.loads((PKG_ROOT / "files/hardware.json").read_text(encoding="utf-8"))
+    meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.is_file() else {}
+    init_l = meta.get("initial_layout", list(range(target.num_qubits)))
+    fin_l = meta.get("final_layout", init_l)
 
     try:
         routed = parse_qasm(qasm_file.read_text(encoding="utf-8"))
-        sc_metrics = evaluate_sc_circuit(routed, hw, allowed_gates=NATIVE_GATES, include_readout=False)
-        eq_ok, proc_fid, msg = check_routed_unitary_equivalence(
-            target, routed, init_layout, final_layout, tol=1e-7
-        )
+        sc_m = evaluate_sc_circuit(routed, hw, allowed_gates=NATIVE_GATES, include_readout=False)
+        eq_ok, proc_fid, msg = check_routed_unitary_equivalence(target, routed, init_l, fin_l, tol=1e-7)
     except Exception as exc:
         print(json.dumps({"valid": False, "error": str(exc)}))
         return 0
@@ -48,25 +43,24 @@ def main() -> int:
         print(json.dumps({"valid": False, "error": f"Unitary equivalence failed: {msg}", "process_fidelity": proc_fid}))
         return 0
 
-    score = round(sc_metrics["fidelity"], 6)
+    score = round(sc_m["fidelity"], 6)
     baseline = float(task["baseline_record"])
     beats = score > baseline + 1e-6
     ms_hit = None
     for m in task["milestones"]:
-        if score >= float(m["threshold"]):
+        if score >= float(m["threshold"]) - 1e-9:
             ms_hit = m["id"]
     level = "A" if ms_hit == "M3" else ("B" if beats else "C")
-
     print(json.dumps({
         "valid": True,
-        "problem": "QAC-001",
+        "problem": task["id"],
         "score": score,
         "metric": "survival_fidelity",
         "beats_record": beats,
         "milestone": ms_hit,
         "level": level,
-        "cz_gates": sc_metrics["two_q_gates"],
-        "duration_ns": sc_metrics["duration_ns"],
+        "cz_gates": sc_m["two_q_gates"],
+        "duration_ns": sc_m["duration_ns"],
         "process_fidelity": round(proc_fid, 10),
     }))
     return 0

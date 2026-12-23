@@ -1,0 +1,31 @@
+{
+  "id": "QAC-018",
+  "title": "6-Qubit All-to-All QFT Pair Schedule (15 CZ) on sandwich:rb87",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "task_type": "atom_aod_shuttling",
+  "origin_vqs_module": "vq_presets.json (sandwich:rb87) x time_build.py",
+  "status": "open",
+  "in_lite": true,
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 5117.961,
+  "current_best": 5117.961,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 4727.151,
+      "label": "Tier-1 improvement (4727.151)"
+    },
+    {
+      "id": "M2",
+      "threshold": 4336.341,
+      "label": "Tier-2 co-design (4336.341)"
+    },
+    {
+      "id": "M3",
+      "threshold": 4001.361,
+      "label": "Frontier target (4001.361)"
+    }
+  ]
+}

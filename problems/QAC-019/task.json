@@ -1,0 +1,31 @@
+{
+  "id": "QAC-019",
+  "title": "8-Qubit 3D Hypercube Graph (12 CZ) on full:rb87",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "task_type": "atom_aod_shuttling",
+  "origin_vqs_module": "vq_presets.json (full:rb87) x time_build.py",
+  "status": "open",
+  "in_lite": false,
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 4118.338,
+  "current_best": 4118.338,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 3560.1538,
+      "label": "Tier-1 improvement (3560.1538)"
+    },
+    {
+      "id": "M2",
+      "threshold": 3001.9696,
+      "label": "Tier-2 co-design (3001.9696)"
+    },
+    {
+      "id": "M3",
+      "threshold": 2523.526,
+      "label": "Frontier target (2523.526)"
+    }
+  ]
+}

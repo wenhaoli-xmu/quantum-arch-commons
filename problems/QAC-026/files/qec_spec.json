@@ -1,0 +1,49 @@
+{
+  "code_type": "steane_7_1_3",
+  "num_data": 7,
+  "num_ancilla": 6,
+  "z_checks": [
+    [
+      0,
+      2,
+      4,
+      6
+    ],
+    [
+      1,
+      2,
+      5,
+      6
+    ],
+    [
+      3,
+      4,
+      5,
+      6
+    ]
+  ],
+  "x_checks": [
+    [
+      0,
+      2,
+      4,
+      6
+    ],
+    [
+      1,
+      2,
+      5,
+      6
+    ],
+    [
+      3,
+      4,
+      5,
+      6
+    ]
+  ],
+  "logical_test_states_qasm": [
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[7];\nh q[0]; cx q[0],q[2]; cx q[0],q[4]; cx q[0],q[6];\nh q[1]; cx q[1],q[2]; cx q[1],q[5]; cx q[1],q[6];\nh q[3]; cx q[3],q[4]; cx q[3],q[5]; cx q[3],q[6];\n",
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[7];\nh q[0]; cx q[0],q[2]; cx q[0],q[4]; cx q[0],q[6];\nh q[1]; cx q[1],q[2]; cx q[1],q[5]; cx q[1],q[6];\nh q[3]; cx q[3],q[4]; cx q[3],q[5]; cx q[3],q[6];\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nh q[4];\nh q[5];\nh q[6];\n"
+  ]
+}

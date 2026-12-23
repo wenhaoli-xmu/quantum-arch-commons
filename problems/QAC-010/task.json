@@ -1,0 +1,31 @@
+{
+  "id": "QAC-010",
+  "title": "QPE-5 (4-Bit Phase Estimation) on Degree-3 Honeycomb-28",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_qpe) x sc.py (_honeycomb)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.206352,
+  "current_best": 0.206352,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.240704,
+      "label": "Tier-1 improvement (0.240704)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.275057,
+      "label": "Tier-2 co-design (0.275057)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.304502,
+      "label": "Frontier target (0.304502)"
+    }
+  ]
+}

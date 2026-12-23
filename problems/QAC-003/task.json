@@ -1,29 +1,31 @@
 {
   "id": "QAC-003",
-  "title": "Steane [[7,1,3]] Full X/Z Syndrome Extraction on Degree-3 Honeycomb-28 Lattice",
-  "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
-  "modality": "qec",
-  "origin_vqs_module": "services/gateway/catalog.py (_steane) + services/gateway/sc.py (_honeycomb)",
+  "title": "Ring-6 MaxCut QAOA (p=2) on IBM Heron-156",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_qaoa) x sc_templates (ibm-heron-156)",
   "status": "open",
-  "objective": "minimize",
-  "metric_name": "two_qubit_gates",
-  "baseline_record": 159,
-  "current_best": 159,
+  "in_lite": true,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.112126,
+  "current_best": 0.112126,
   "milestones": [
     {
       "id": "M1",
-      "threshold": 135,
-      "label": "Compact Honeycomb cluster"
+      "threshold": 0.178299,
+      "label": "Tier-1 improvement (0.178299)"
     },
     {
       "id": "M2",
-      "threshold": 119,
-      "label": "Centralized shared-qubit + interleaved checks"
+      "threshold": 0.244472,
+      "label": "Tier-2 co-design (0.244472)"
     },
     {
       "id": "M3",
-      "threshold": 54,
-      "label": "Near-minimal SWAP syndrome schedule (<= 54 CX)"
+      "threshold": 0.301192,
+      "label": "Frontier target (0.301192)"
     }
   ]
 }

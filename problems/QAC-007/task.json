@@ -1,0 +1,31 @@
+{
+  "id": "QAC-007",
+  "title": "QFT-4 on IQM Adonis-5 Star Topology",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_qft) x sc_templates (iqm-adonis-5)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.478162,
+  "current_best": 0.478162,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.515793,
+      "label": "Tier-1 improvement (0.515793)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.553424,
+      "label": "Tier-2 co-design (0.553424)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.585679,
+      "label": "Frontier target (0.585679)"
+    }
+  ]
+}

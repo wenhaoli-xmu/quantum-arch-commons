@@ -1,0 +1,31 @@
+{
+  "id": "QAC-015",
+  "title": "8-Node Ring QAOA AOD Shuttling on sandwich:rb87",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "task_type": "atom_aod_shuttling",
+  "origin_vqs_module": "vq_presets.json (sandwich:rb87) x time_build.py",
+  "status": "open",
+  "in_lite": true,
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 2708.296,
+  "current_best": 2708.296,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 2129.4779,
+      "label": "Tier-1 improvement (2129.4779)"
+    },
+    {
+      "id": "M2",
+      "threshold": 1550.6598,
+      "label": "Tier-2 co-design (1550.6598)"
+    },
+    {
+      "id": "M3",
+      "threshold": 1054.53,
+      "label": "Frontier target (1054.53)"
+    }
+  ]
+}

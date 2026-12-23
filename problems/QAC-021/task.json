@@ -1,0 +1,31 @@
+{
+  "id": "QAC-021",
+  "title": "5-Qubit Side-Zone Horizontal AOD Shuttling on side:rb87",
+  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
+  "modality": "neutral_atom",
+  "task_type": "atom_aod_shuttling",
+  "origin_vqs_module": "vq_presets.json (side:rb87) x time_build.py",
+  "status": "open",
+  "in_lite": true,
+  "objective": "minimize",
+  "metric_name": "total_time_us",
+  "baseline_record": 1814.846,
+  "current_best": 1814.846,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 1558.5165,
+      "label": "Tier-1 improvement (1558.5165)"
+    },
+    {
+      "id": "M2",
+      "threshold": 1302.187,
+      "label": "Tier-2 co-design (1302.187)"
+    },
+    {
+      "id": "M3",
+      "threshold": 1082.476,
+      "label": "Frontier target (1082.476)"
+    }
+  ]
+}

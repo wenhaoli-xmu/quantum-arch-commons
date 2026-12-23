@@ -1,0 +1,31 @@
+{
+  "id": "QAC-009",
+  "title": "GHZ-7 Coherent Preparation on IQM Emerald-54",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_ghz) x sc_templates (iqm-emerald-54)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.852921,
+  "current_best": 0.852921,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.880214,
+      "label": "Tier-1 improvement (0.880214)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.907506,
+      "label": "Tier-2 co-design (0.907506)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.9309,
+      "label": "Frontier target (0.9309)"
+    }
+  ]
+}

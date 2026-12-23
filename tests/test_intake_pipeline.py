@@ -23,7 +23,7 @@ class IntakePipelineTests(unittest.TestCase):
 
         res = process_issue_event(title=title, body=body, user="wenhaoli-xmu", issue_number=42, repo_root=REPO_ROOT)
         self.assertEqual(res["action"], "checked")
-        self.assertEqual(res["problem_id"], "QAC-004")
+        self.assertEqual(res["problem_id"], "QAC-030")
         self.assertTrue(res["verdict"]["valid"])
         self.assertTrue(res["verdict"]["beats_record"])
         self.assertEqual(res["verdict"]["score"], 6)
@@ -34,7 +34,7 @@ class IntakePipelineTests(unittest.TestCase):
 
     def test_grade_a_without_ai_trajectory_gets_needs_trace_label(self):
         md = (REPO_ROOT / "tests/fixtures/sample_solution_issue.md").read_text(encoding="utf-8")
-        md_no_trace = md.replace("https://gist.github.com/example/redacted-qac004-trace", "not applicable")
+        md_no_trace = md.replace("https://gist.github.com/example/redacted-qac030-trace", "not applicable")
         lines = md_no_trace.splitlines()
         res = process_issue_event(title=lines[0][2:], body="\n".join(lines[1:]), user="agent01", repo_root=REPO_ROOT)
         self.assertTrue(res["verdict"]["valid"])
@@ -42,8 +42,8 @@ class IntakePipelineTests(unittest.TestCase):
         self.assertIn("needs-trace", res["add_labels"])
 
     def test_invalid_inline_circuit_gets_checker_failed_label(self):
-        body = "### Problem\n\nQAC-004\n\n### Materials URL\n\ninline\n\n### Inline Submission Payload\n\n```qasm\nOPENQASM 2.0;\nqreg q[4];\nx q[0];\nx q[1];\n```\n"
-        res = process_issue_event(title="[QAC-004] Solution: 0-CX attempt", body=body, user="bob", repo_root=REPO_ROOT)
+        body = "### Problem\n\nQAC-030\n\n### Materials URL\n\ninline\n\n### Inline Submission Payload\n\n```qasm\nOPENQASM 2.0;\nqreg q[4];\nx q[0];\nx q[1];\n```\n"
+        res = process_issue_event(title="[QAC-030] Solution: 0-CX attempt", body=body, user="bob", repo_root=REPO_ROOT)
         self.assertFalse(res["verdict"]["valid"])
         self.assertIn("checker-failed", res["add_labels"])
 
@@ -57,13 +57,13 @@ class IntakePipelineTests(unittest.TestCase):
         self.assertIn("type:challenge", c_res["add_labels"])
 
         claim_res = process_issue_event(
-            title="[QAC-004] Solution", body="...", comment_body="/claim", comment_user="hmyuuu", repo_root=REPO_ROOT
+            title="[QAC-030] Solution", body="...", comment_body="/claim", comment_user="hmyuuu", repo_root=REPO_ROOT
         )
         self.assertEqual(claim_res["action"], "claim")
         self.assertIn("in-review", claim_res["add_labels"])
 
         rev_res = process_issue_event(
-            title="[QAC-004] Solution",
+            title="[QAC-030] Solution",
             body="...",
             comment_body="/review\nVerdict: confirmed\nChecked SVD angles and 5-CNOT parity ladder.",
             comment_user="hmyuuu",
@@ -82,7 +82,7 @@ class IntakePipelineTests(unittest.TestCase):
 
             record_accepted_contribution(
                 issue_number=7,
-                problem_id="QAC-004",
+                problem_id="QAC-030",
                 solver="Wenhao Li",
                 affiliation="Open-QI",
                 verdict={"valid": True, "score": 6, "level": "A", "milestone": "M3", "beats_record": True},
@@ -90,7 +90,7 @@ class IntakePipelineTests(unittest.TestCase):
                 repo_root=tmp_repo,
             )
             idx = json.loads((tmp_repo / "problems/index.json").read_text(encoding="utf-8"))
-            p4 = next(p for p in idx["problems"] if p["id"] == "QAC-004")
+            p4 = next(p for p in idx["problems"] if p["id"] == "QAC-030")
             self.assertEqual(p4["current_best"], 6)
             self.assertEqual(p4["current_holder"], "Wenhao Li")
             self.assertEqual(p4["status"], "partially_resolved")

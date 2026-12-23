@@ -1,0 +1,31 @@
+{
+  "id": "QAC-011",
+  "title": "Bernstein-Vazirani-7 Oracle Routing on IBM Falcon-27",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_bv) x sc_templates (ibm-falcon-27)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.258137,
+  "current_best": 0.258137,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.449656,
+      "label": "Tier-1 improvement (0.449656)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.641174,
+      "label": "Tier-2 co-design (0.641174)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.805333,
+      "label": "Frontier target (0.805333)"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "QAC-012",
+  "title": "Deferred-Measurement Teleportation on 1D Line-12",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_teleport) x sc.py (line-12)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.683032,
+  "current_best": 0.683032,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 0.758198,
+      "label": "Tier-1 improvement (0.758198)"
+    },
+    {
+      "id": "M2",
+      "threshold": 0.833365,
+      "label": "Tier-2 co-design (0.833365)"
+    },
+    {
+      "id": "M3",
+      "threshold": 0.897793,
+      "label": "Frontier target (0.897793)"
+    }
+  ]
+}

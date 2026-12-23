@@ -1,0 +1,31 @@
+{
+  "id": "QAC-023",
+  "title": "Distance-3 Bit-Flip Repetition Code Syndrome Round on IBM Falcon-27",
+  "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+  "modality": "qec",
+  "task_type": "qec_syndrome_mapping",
+  "origin_vqs_module": "catalog.py (bit_flip_rep_3) x sc_templates (ibm-falcon-27)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 22,
+  "current_best": 22,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 16,
+      "label": "Tier-1 improvement (16)"
+    },
+    {
+      "id": "M2",
+      "threshold": 9,
+      "label": "Tier-2 co-design (9)"
+    },
+    {
+      "id": "M3",
+      "threshold": 4,
+      "label": "Frontier target (4)"
+    }
+  ]
+}

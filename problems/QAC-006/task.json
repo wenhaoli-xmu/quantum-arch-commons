@@ -1,29 +1,31 @@
 {
   "id": "QAC-006",
-  "title": "PSVKMA Hexapeptide Lattice Folding 7-Qubit Diagonal Phase Synthesis on 3x3 Grid",
+  "title": "QFT-6 on Google Willow-105 Rotated Grid",
   "track": "Superconducting Topology, Routing & Pulse Scheduling",
   "modality": "superconducting",
-  "origin_vqs_module": "services/gateway/folding.py (case psvkma-7) + services/gateway/sc.py (sc-grid9)",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_qft) x sc_templates (google-willow-105)",
   "status": "open",
-  "objective": "minimize",
-  "metric_name": "two_qubit_gates",
-  "baseline_record": 708,
-  "current_best": 708,
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.112327,
+  "current_best": 0.112327,
   "milestones": [
     {
       "id": "M1",
-      "threshold": 531,
-      "label": "25% CX reduction over unoptimized layout"
+      "threshold": 0.171331,
+      "label": "Tier-1 improvement (0.171331)"
     },
     {
       "id": "M2",
-      "threshold": 389,
-      "label": "Center-hub placement + CNOT commutation cancellation"
+      "threshold": 0.230335,
+      "label": "Tier-2 co-design (0.230335)"
     },
     {
       "id": "M3",
-      "threshold": 318,
-      "label": "Steiner parity tree synthesis frontier"
+      "threshold": 0.28091,
+      "label": "Frontier target (0.28091)"
     }
   ]
 }

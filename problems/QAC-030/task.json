@@ -1,0 +1,31 @@
+{
+  "id": "QAC-030",
+  "title": "LiH Battery Molecule Equilibrium (1.595 A) Linear-Chain Synthesis",
+  "track": "Hamiltonian / Variational / Fault-Tolerant Gate Synthesis",
+  "modality": "synthesis",
+  "task_type": "chem_active_space_synthesis",
+  "origin_vqs_module": "examples/chemistry/lih.json (r=1.595)",
+  "status": "open",
+  "in_lite": true,
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 64,
+  "current_best": 64,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 44,
+      "label": "Tier-1 improvement (44)"
+    },
+    {
+      "id": "M2",
+      "threshold": 23,
+      "label": "Tier-2 co-design (23)"
+    },
+    {
+      "id": "M3",
+      "threshold": 6,
+      "label": "Frontier target (6)"
+    }
+  ]
+}

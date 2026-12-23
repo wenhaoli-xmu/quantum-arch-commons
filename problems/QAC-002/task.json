@@ -1,29 +1,31 @@
 {
   "id": "QAC-002",
-  "title": "Neutral-Atom Zoned Trap 2D AOD Shuttling Schedule for 8-Node Ring QAOA",
-  "track": "Neutral-Atom Zoned Compilation & AOD Shuttling",
-  "modality": "neutral_atom",
-  "origin_vqs_module": "services/gateway/vq_presets.json (sandwich:rb87) + catalog.py (_qaoa)",
+  "title": "QFT-6 on IBM Eagle-127 Heavy-Hex",
+  "track": "Superconducting Topology, Routing & Pulse Scheduling",
+  "modality": "superconducting",
+  "task_type": "sc_unitary_routing",
+  "origin_vqs_module": "catalog.py (_qft) x sc_templates (ibm-eagle-127)",
   "status": "open",
-  "objective": "minimize",
-  "metric_name": "total_time_us",
-  "baseline_record": 2601.406,
-  "current_best": 2601.406,
+  "in_lite": false,
+  "objective": "maximize",
+  "metric_name": "survival_fidelity",
+  "baseline_record": 0.093681,
+  "current_best": 0.093681,
   "milestones": [
     {
       "id": "M1",
-      "threshold": 1951.1,
-      "label": "Pair-batched shuttling"
+      "threshold": 0.104439,
+      "label": "Tier-1 improvement (0.104439)"
     },
     {
       "id": "M2",
-      "threshold": 1300.7,
-      "label": "Multi-pair parallel Rydberg zones"
+      "threshold": 0.115198,
+      "label": "Tier-2 co-design (0.115198)"
     },
     {
       "id": "M3",
-      "threshold": 887.3,
-      "label": "Dual-storage sandwich shuttle scheduling"
+      "threshold": 0.124419,
+      "label": "Frontier target (0.124419)"
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "code_type": "surface_3_z_round",
+  "num_data": 9,
+  "num_ancilla": 4,
+  "z_checks": [
+    [
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      4,
+      7,
+      5,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "x_checks": [],
+  "logical_test_states_qasm": [
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[9];\n",
+    "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[9]; h q[0]; cx q[0],q[1]; cx q[1],q[2]; cx q[2],q[3]; cx q[3],q[4]; cx q[4],q[5]; cx q[5],q[6]; cx q[6],q[7]; cx q[7],q[8];\n"
+  ]
+}

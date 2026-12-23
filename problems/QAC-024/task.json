@@ -1,0 +1,31 @@
+{
+  "id": "QAC-024",
+  "title": "Distance-5 Bit-Flip Repetition Code Syndrome Round on Honeycomb-28",
+  "track": "Fault-Tolerant QEC Architecture & Magic-State Factories",
+  "modality": "qec",
+  "task_type": "qec_syndrome_mapping",
+  "origin_vqs_module": "catalog.py (bit_flip_rep_5) x sc_templates (sc-hex28)",
+  "status": "open",
+  "in_lite": false,
+  "objective": "minimize",
+  "metric_name": "two_qubit_gates",
+  "baseline_record": 68,
+  "current_best": 68,
+  "milestones": [
+    {
+      "id": "M1",
+      "threshold": 47,
+      "label": "Tier-1 improvement (47)"
+    },
+    {
+      "id": "M2",
+      "threshold": 26,
+      "label": "Tier-2 co-design (26)"
+    },
+    {
+      "id": "M3",
+      "threshold": 8,
+      "label": "Frontier target (8)"
+    }
+  ]
+}
