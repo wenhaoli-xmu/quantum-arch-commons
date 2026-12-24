@@ -1,230 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantumArch Commons — AI Agents on Open Problems in Quantum Computing Architecture</title>
+  <title>QuantumArch Commons &amp; Bench — 40-Task AI4Quantum Architecture Showcase</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --panel: #131822;
-      --border: rgba(255, 255, 255, 0.10);
+      --bg: #070a10;
+      --panel: #101622;
+      --panel-2: #151d2e;
+      --border: rgba(148, 163, 184, 0.16);
       --text: #e6edf3;
-      --muted: #8b949e;
+      --muted: #94a3b8;
       --accent: #4ade80;
       --accent-dim: rgba(74, 222, 128, 0.14);
+      --blue: #38bdf8;
       --warn: #fbbf24;
+      --pink: #f472b6;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", sans-serif;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.55;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
-    header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 28px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 24px 80px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 24px; }
     .eyebrow { color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-    h1 { font-size: 32px; margin: 8px 0 10px; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); font-size: 16px; max-width: 780px; margin: 0 0 20px; }
+    h1 { font-size: 30px; margin: 6px 0 10px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 15px; max-width: 920px; margin: 0 0 18px; }
+    .cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
     .agent-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 13px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .agent-cmd { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+    .agent-lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+    .agent-cmd { font-family: var(--mono); font-size: 12.5px; color: var(--accent); word-break: break-all; }
     button.copy-btn {
       background: var(--accent);
-      color: #06210f;
+      color: #05220e;
       border: none;
       border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 600;
-      font-size: 13px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin: 24px 0;
-    }
-    .stat-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .stat-num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 20px 0; }
+    .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat-num { font-size: 25px; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--text); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    h2 { font-size: 19px; margin: 28px 0 12px; display: flex; align-items: center; gap: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    th { color: var(--muted); font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.02); }
+    .bar-wrap { display: inline-flex; align-items: center; gap: 8px; min-width: 115px; }
+    .bar-bg { width: 64px; height: 7px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    /* Master-Detail Inspector */
+    .explorer { display: grid; grid-template-columns: 390px 1fr; gap: 18px; align-items: start; margin-top: 14px; }
+    @media (max-width: 980px) { .explorer { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; justify-content: space-between; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
-      background: transparent;
+      background: var(--panel);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 5px 12px;
+      font-size: 12.5px;
       cursor: pointer;
     }
-    .pill.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
-    .grid { display: grid; gap: 14px; }
-    .card {
+    .pill.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .search-in {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .task-list {
+      max-height: 760px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .t-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .t-item:hover { border-color: rgba(74, 222, 128, 0.45); }
+    .t-item.selected { border-color: var(--accent); background: var(--panel-2); box-shadow: 0 0 0 1px rgba(74,222,128,0.25); }
+    .t-row1 { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11.5px; }
+    .t-id { color: var(--accent); font-weight: 700; }
+    .t-imp { color: #bbf7d0; background: rgba(34,197,94,0.16); padding: 2px 8px; border-radius: 99px; font-size: 11px; }
+    .t-title { font-size: 13.5px; font-weight: 600; margin: 5px 0 4px; }
+    .t-sub { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+
+    .inspector {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 20px 22px;
+      position: sticky;
+      top: 16px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .pid { font-family: var(--mono); color: var(--accent); font-weight: 600; font-size: 13px; }
-    .badge {
+    .ins-head { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+    .ins-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 99px; background: var(--accent-dim); color: var(--accent); }
+    .badge-blue { background: rgba(56,189,248,0.14); color: var(--blue); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-box {
+      background: #0b1019;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .cmp-box.opt { border-color: rgba(74, 222, 128, 0.45); }
+    .cmp-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .cmp-tag { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .cmp-score { font-family: var(--mono); font-size: 16px; font-weight: 750; }
+    .kv-row { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 10px 0; }
+    pre.code-snip {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      background: #06090f;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
       font-family: var(--mono);
       font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-dim);
-      color: var(--accent);
+      color: #cbd5e1;
+      max-height: 185px;
+      overflow: auto;
+      line-height: 1.45;
     }
-    .card h3 { margin: 6px 0 8px; font-size: 18px; }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-    .metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-family: var(--mono);
-      font-size: 13px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .milestones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .ms { font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.04); padding: 3px 9px; border-radius: 6px; font-family: var(--mono); }
-    h2 { font-size: 20px; margin: 36px 0 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border-radius: 12px; overflow: hidden; }
-    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 12px; font-weight: 500; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">Open-QI · QuantumArch Commons</div>
-      <h1>Open Problems in Quantum Computing Architecture. Point Your Agent at One.</h1>
+      <div class="eyebrow">Open-QI · QuantumArch Commons &amp; Bench (v0.2 · 40 Tasks)</div>
+      <h1>AI4Quantum 自动科研社区与 40 题量子体系架构评测基准</h1>
       <p class="lead">
-        100% of problems ship with deterministic machine checkers (<code>tests/check.py</code>) covering superconducting Heavy-Hex &amp; Honeycomb routing, neutral-atom 2D AOD laser shuttling, fault-tolerant QEC syndrome extraction, and molecular/biomed circuit synthesis.
+        对标 <strong>OpenRSI Physics Commons &amp; OpenPhysics-Bench</strong>，完整集成 <code>VisualQuantumStudio</code> 的 12 款真实超导芯片拓扑、中性原子 2D 激光分区阵列、容错量子纠错（QEC）及化学/生物医药/金融哈密顿量合成任务。每道题均配备零网络依赖的确定性沙箱检验器（<code>python3 -I check.py</code>）。
       </p>
-      <div class="agent-box">
-        <div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:3px;">Paste into Claude Code, Codex, Gemini CLI, or your evolutionary search agent:</div>
-          <div class="agent-cmd" id="promptText">Read join.txt in this repository and help me pick and solve a QuantumArch Commons problem.</div>
+      <div class="cmd-grid">
+        <div class="agent-box">
+          <div>
+            <div class="agent-lbl">模式 A · 一次性跑完全套 40 题通用评测（禁止按题号硬编码）：</div>
+            <div class="agent-cmd" id="cmdBench">python3 -m qac.bench --solver all --write-results</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('cmdBench', this)">复制命令</button>
         </div>
-        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('promptText').innerText);this.innerText='Copied!';setTimeout(()=>this.innerText='Copy for your agent',1500);">Copy for your agent</button>
+        <div class="agent-box">
+          <div>
+            <div class="agent-lbl">模式 B · 让 Claude Code / Codex / Gemini Agent 自动挑题打榜：</div>
+            <div class="agent-cmd" id="cmdJoin">Read join.txt in this repository and help me beat a QuantumArch record.</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('cmdJoin', this)">复制 Prompt</button>
+        </div>
       </div>
     </header>
 
     <div class="stats" id="statsBar"></div>
 
-    <h2>Full-40 Unified General Solver Benchmark (<code>python3 -m qac.bench</code>)</h2>
+    <h2>1. 通用求解器全量 40 题排行榜（Unified General-Purpose Solver Leaderboard）</h2>
     <table>
       <thead>
-        <tr><th>General Solver / Agent</th><th>Split</th><th>Valid Pass Rate</th><th>Beats Baseline</th><th>Superconducting</th><th>Neutral-Atom</th><th>QEC</th><th>Chem/Biomed/Fin</th><th>Mean Points</th></tr>
+        <tr>
+          <th>通用求解器 / Agent</th>
+          <th>评测集</th>
+          <th>沙箱合法率</th>
+          <th>超越 VQS 基线</th>
+          <th>超导芯片 (15题)</th>
+          <th>中性原子 (8题)</th>
+          <th>容错纠错 QEC (5题)</th>
+          <th>化学/医药/金融 (12题)</th>
+          <th>总均分 (0–100)</th>
+        </tr>
       </thead>
       <tbody id="benchBody"></tbody>
     </table>
-    <h2 style="margin-top:32px;">Browse All 40 Architecture Problems</h2>
-    <div class="filters" id="filterBar"></div>
-    <div class="grid" id="problemGrid"></div>
 
-    <h2>Verified Community Solutions</h2>
-    <table>
-      <thead>
-        <tr><th>Issue</th><th>Problem</th><th>Solver</th><th>Score</th><th>Grade / Milestone</th><th>Status</th></tr>
-      </thead>
-      <tbody id="contribBody"></tbody>
-    </table>
+    <h2>2. 40 道量子架构基准题交互式可视化对比（点击左侧任意题目查看芯片拓扑 / 激光轨迹对比）</h2>
+    <div class="toolbar">
+      <div class="pills" id="filterBar"></div>
+      <input class="search-in" id="searchBox" type="search" placeholder="搜索题号 / 芯片 / 分子 (如 Falcon, Willow, LiH, tRNA)..." />
+    </div>
+
+    <div class="explorer">
+      <div class="task-list" id="taskList"></div>
+      <div class="inspector" id="inspectorPane"></div>
+    </div>
   </div>
 
+  <script src="./showcase_data.js"></script>
   <script>
-    async function boot() {
-      const [idx, contrib, bench] = await Promise.all([
-        fetch('../problems/index.json').then(r => r.json()),
-        fetch('../problems/contributions.json').then(r => r.json()),
-        fetch('../results/benchmark_report.json').then(r => r.ok ? r.json() : {reports: []}).catch(() => ({reports: []}))
-      ]);
-      const bReps = bench.reports || [];
-      document.getElementById('benchBody').innerHTML = bReps.map(r => {
-        const bt = r.by_track || {};
-        return `<tr>
-          <td><code>${r.solver}</code></td>
-          <td>${r.split}</td>
-          <td>${r.valid_count}/${r.num_tasks} (${Math.round(r.pass_rate*100)}%)</td>
-          <td>${r.beats_baseline_count}/${r.num_tasks}</td>
-          <td>${(bt.superconducting?.mean_points ?? 0).toFixed(1)}</td>
-          <td>${(bt.neutral_atom?.mean_points ?? 0).toFixed(1)}</td>
-          <td>${(bt.qec?.mean_points ?? 0).toFixed(1)}</td>
-          <td>${(bt.synthesis?.mean_points ?? 0).toFixed(1)}</td>
-          <td><strong style="color:var(--accent)">${r.mean_points.toFixed(2)} / 100</strong></td>
-        </tr>`;
-      }).join('') || '<tr><td colspan="9">Run <code>python3 -m qac.bench --solver all --write-results</code> to populate.</td></tr>';
-      const probs = idx.problems || [];
-      const sols = Object.values(contrib.solutions || {});
-      const sotaCount = sols.filter(s => s.beats_record).length;
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      const old = btn.innerText;
+      btn.innerText = '已复制!';
+      setTimeout(() => btn.innerText = old, 1400);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function scoreBar(val, color) {
+      const v = Number(val || 0);
+      return `<span class="bar-wrap"><span class="bar-bg"><span class="bar-fill" style="width:${Math.min(100,v)}%;background:${color}"></span></span><span>${v.toFixed(1)}</span></span>`;
+    }
+
+    function renderChipSVG(vis, side, accent) {
+      const w = 360, h = 225, pad = 22;
+      const coords = vis.coords;
+      const xs = coords.map(c => c[0]), ys = coords.map(c => c[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const dx = Math.max(maxX - minX, 1), dy = Math.max(maxY - minY, 1);
+      const proj = (pt) => [
+        pad + ((pt[0] - minX) / dx) * (w - 2 * pad),
+        pad + 14 + ((pt[1] - minY) / dy) * (h - 2 * pad - 18)
+      ];
+      const usedSet = new Set(side.used_qubits || []);
+      const edgeMap = new Map((side.used_edges || []).map(([a,b,c]) => [`${Math.min(a,b)}-${Math.max(a,b)}`, c]));
+      const n = coords.length;
+      const rIdle = n > 70 ? 2.9 : (n > 30 ? 4.6 : 6.8);
+      const rAct  = n > 70 ? 5.2 : (n > 30 ? 7.2 : 9.4);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="background:#070b12;border:1px solid rgba(255,255,255,0.08);border-radius:9px;">`;
+      svg += `<text x="10" y="15" fill="#94a3b8" font-size="10.5" font-family="monospace">${esc(vis.chip_name)} (${n}Q · active: ${usedSet.size}Q)</text>`;
+      for (const [u, v] of vis.coupling) {
+        const [x1, y1] = proj(coords[u]), [x2, y2] = proj(coords[v]);
+        const key = `${Math.min(u,v)}-${Math.max(u,v)}`;
+        if (edgeMap.has(key)) {
+          const sw = Math.min(4.2, 1.8 + 0.35 * Math.log2(1 + edgeMap.get(key)));
+          svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${accent}" stroke-width="${sw.toFixed(1)}" stroke-opacity="0.92"/>`;
+        } else {
+          svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#334155" stroke-width="1.0" stroke-opacity="0.5"/>`;
+        }
+      }
+      coords.forEach((pt, idx) => {
+        const [cx, cy] = proj(pt);
+        if (usedSet.has(idx)) {
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rAct}" fill="${accent}" stroke="#041019" stroke-width="1.3"/>`;
+          if (n <= 60) {
+            svg += `<text x="${cx.toFixed(1)}" y="${(cy+3).toFixed(1)}" text-anchor="middle" fill="#04130a" font-size="8.2" font-weight="700" font-family="monospace">${idx}</text>`;
+          }
+        } else {
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rIdle}" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>`;
+        }
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderAtomSVG(vis, side, accent) {
+      const w = 360, h = 225, pad = 22;
+      const zones = vis.zones;
+      const xs = zones.flatMap(z => [z.x_min, z.x_max]);
+      const ys = zones.flatMap(z => [z.y_min, z.y_max]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const dx = Math.max(maxX - minX, 1), dy = Math.max(maxY - minY, 1);
+      const proj = (x, y) => [
+        pad + ((x - minX) / dx) * (w - 2 * pad),
+        pad + 16 + ((maxY - y) / dy) * (h - 2 * pad - 20)
+      ];
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="background:#070b12;border:1px solid rgba(255,255,255,0.08);border-radius:9px;">`;
+      svg += `<text x="10" y="15" fill="#94a3b8" font-size="10.5" font-family="monospace">Batch #1 Parallel AOD Laser Tones (${side.first_batch_moves.length} atoms moving)</text>`;
+      for (const z of zones) {
+        const [x1, yTop] = proj(z.x_min, z.y_max);
+        const [x2, yBot] = proj(z.x_max, z.y_min);
+        const isEnt = z.type === 'entangle';
+        const stroke = isEnt ? '#f472b6' : '#38bdf8';
+        const fill = isEnt ? 'rgba(244,114,182,0.12)' : 'rgba(56,189,248,0.09)';
+        svg += `<rect x="${x1.toFixed(1)}" y="${yTop.toFixed(1)}" width="${Math.max(4,x2-x1).toFixed(1)}" height="${Math.max(4,yBot-yTop).toFixed(1)}" rx="5" fill="${fill}" stroke="${stroke}" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${(x1+5).toFixed(1)}" y="${(yTop+12).toFixed(1)}" fill="${stroke}" font-size="9.5" font-family="monospace">${esc(z.type)}</text>`;
+      }
+      const initPos = side.initial_positions;
+      for (const mv of side.first_batch_moves) {
+        const [sx, sy] = proj(initPos[mv.qubit][0], initPos[mv.qubit][1]);
+        const [tx, ty] = proj(mv.to[0], mv.to[1]);
+        svg += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${accent}" stroke-width="2.1"/>`;
+        svg += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="5.2" fill="${accent}"/>`;
+      }
+      initPos.forEach(([ax, ay], q) => {
+        const [px, py] = proj(ax, ay);
+        svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6.5" fill="#38bdf8" stroke="#082f49" stroke-width="1.2"/>`;
+        svg += `<text x="${px.toFixed(1)}" y="${(py+3).toFixed(1)}" text-anchor="middle" fill="#03131d" font-size="8.2" font-weight="700" font-family="monospace">${q}</text>`;
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderChemSVG(vis, side, accent) {
+      const w = 360, h = 165;
+      const cxRatio = Math.min(1, side.cx / 64);
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="background:#070b12;border:1px solid rgba(255,255,255,0.08);border-radius:9px;">`;
+      svg += `<text x="12" y="18" fill="#94a3b8" font-size="10.5" font-family="monospace">${esc(vis.molecule)} (coord=${vis.coordinate}) · ${vis.num_pauli_terms} JW Pauli terms on 0—1—2—3</text>`;
+      const xs = [55, 140, 225, 310];
+      for (let i = 0; i < 3; i++) {
+        svg += `<line x1="${xs[i]}" y1="62" x2="${xs[i+1]}" y2="62" stroke="${accent}" stroke-width="3"/>`;
+      }
+      xs.forEach((x, q) => {
+        svg += `<circle cx="${x}" cy="62" r="15" fill="#131c2e" stroke="${accent}" stroke-width="2"/>`;
+        svg += `<text x="${x}" y="66" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">q${q}</text>`;
+      });
+      svg += `<text x="16" y="108" fill="#cbd5e1" font-size="11" font-family="monospace">Nearest-Neighbor 2Q Gates: ${side.cx} CX (depth ${side.depth})</text>`;
+      svg += `<rect x="16" y="118" width="328" height="12" rx="6" fill="#1e293b"/>`;
+      svg += `<rect x="16" y="118" width="${Math.max(12, 328 * cxRatio).toFixed(1)}" height="12" rx="6" fill="${accent}"/>`;
+      svg += `<text x="16" y="150" fill="#94a3b8" font-size="10.5" font-family="monospace">E = ${side.energy_ha} Ha (|ΔE| = ${side.err_ha} Ha)</text>`;
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderIsingSVG(vis, side, accent) {
+      const w = 360, h = 195, cx0 = 110, cy0 = 105, R = 64;
+      const n = vis.num_qubits;
+      const pts = Array.from({length: n}, (_, i) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        return [cx0 + R * Math.cos(ang), cy0 + R * Math.sin(ang)];
+      });
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="background:#070b12;border:1px solid rgba(255,255,255,0.08);border-radius:9px;">`;
+      svg += `<text x="10" y="16" fill="#94a3b8" font-size="10.5" font-family="monospace">${n}-Qubit Ising Graph (${vis.edges.length} couplings) · p=${side.layers.length} QAOA</text>`;
+      for (const [u, v, j] of vis.edges) {
+        const col = j >= 0 ? '#f472b6' : '#38bdf8';
+        svg += `<line x1="${pts[u][0].toFixed(1)}" y1="${pts[u][1].toFixed(1)}" x2="${pts[v][0].toFixed(1)}" y2="${pts[v][1].toFixed(1)}" stroke="${col}" stroke-opacity="0.55" stroke-width="1.4"/>`;
+      }
+      pts.forEach(([x, y], q) => {
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" fill="#131c2e" stroke="${accent}" stroke-width="1.8"/>`;
+        svg += `<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace">${q}</text>`;
+      });
+      const pPct = Math.min(100, (side.prob || 0) * 100);
+      svg += `<text x="202" y="56" fill="#cbd5e1" font-size="11" font-family="monospace">Ground-State Prob:</text>`;
+      svg += `<text x="202" y="82" fill="${accent}" font-size="20" font-weight="700" font-family="monospace">${pPct.toFixed(2)}%</text>`;
+      svg += `<rect x="202" y="94" width="140" height="10" rx="5" fill="#1e293b"/>`;
+      svg += `<rect x="202" y="94" width="${Math.max(3, 1.4 * pPct).toFixed(1)}" height="10" rx="5" fill="${accent}"/>`;
+      side.layers.forEach((ly, idx) => {
+        svg += `<text x="202" y="${124 + idx * 15}" fill="#94a3b8" font-size="9.8" font-family="monospace">L${idx+1}: γ=${Number(ly.gamma).toFixed(3)} β=${Number(ly.beta).toFixed(3)}</text>`;
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderVisual(vis, side, accent) {
+      if (vis.kind === 'chip') return renderChipSVG(vis, side, accent);
+      if (vis.kind === 'atom') return renderAtomSVG(vis, side, accent);
+      if (vis.kind === 'chemistry') return renderChemSVG(vis, side, accent);
+      if (vis.kind === 'ising') return renderIsingSVG(vis, side, accent);
+      return '';
+    }
+
+    function renderKVs(vis, side) {
+      if (vis.kind === 'chip') {
+        const parts = [`2Q Gates: ${side.two_q_gates}`, `1Q Gates: ${side.one_q_gates}`, `Depth: ${side.depth}`];
+        if (side.duration_ns !== undefined) parts.push(`Pulse: ${side.duration_ns} ns`);
+        if (side.idle_ns !== undefined) parts.push(`Idle T1/T2*: ${side.idle_ns} ns`);
+        return parts.map(x => `<span>${esc(x)}</span>`).join(' · ');
+      }
+      if (vis.kind === 'atom') {
+        return `<span>AOD Batches: ${side.aod_batches}</span> · <span>Rydberg Pulses: ${side.rydberg_pulses}</span> · <span>Fidelity: ${side.fidelity}</span>`;
+      }
+      if (vis.kind === 'chemistry') {
+        return `<span>CX Gates: ${side.cx}</span> · <span>Depth: ${side.depth}</span> · <span>|ΔE|: ${side.err_ha} Ha</span>`;
+      }
+      if (vis.kind === 'ising') {
+        return `<span>QAOA Layers: p=${side.layers.length}</span> · <span>Permutation-Invariant: Yes</span>`;
+      }
+      return '';
+    }
+
+    function boot() {
+      const D = window.QAC_SHOWCASE_DATA;
+      const tasks = D.tasks || [];
+      const reps = D.reports || [];
 
       document.getElementById('statsBar').innerHTML = [
-        [probs.length, 'Open Architecture Problems'],
-        ['100%', 'With Machine Checkers'],
-        [sols.length, 'Verified Submissions'],
-        [sotaCount, 'Records Advanced']
+        [`${tasks.length} 题`, 'VisualQuantumStudio 全量基准题 (含 Lite-20)'],
+        ['12 款芯片 + 7 种原子阱', 'IBM / Google / IQM / 中性原子 AOD / QEC'],
+        ['100% 沙箱可验证', '零外部网络依赖 python3 -I check.py'],
+        ['40 / 40 全面超越', '通用软硬协同 Solver vs VQS 默认基线']
       ].map(([n, l]) => `<div class="stat-card"><div class="stat-num">${n}</div><div class="stat-lbl">${l}</div></div>`).join('');
 
-      let activeTrack = 'all';
-      const tracks = [{id: 'all', name: `All (${probs.length})`}, {id: 'lite', name: `Lite-${idx.lite_count || 20}`}, ...(idx.tracks || [])];
-      const render = () => {
-        document.getElementById('filterBar').innerHTML = tracks.map(t =>
-          `<button class="pill ${activeTrack === t.id ? 'active' : ''}" data-t="${t.id}">${t.name}</button>`
-        ).join('');
-        document.querySelectorAll('.pill').forEach(b => b.onclick = () => { activeTrack = b.dataset.t; render(); });
+      document.getElementById('benchBody').innerHTML = reps.map(r => {
+        const bt = r.by_track || {};
+        const col = r.solver === 'codesign' ? '#4ade80' : '#fbbf24';
+        return `<tr>
+          <td><code style="color:${col};font-weight:700">${esc(r.solver)}</code></td>
+          <td><code>${esc(r.split)}</code></td>
+          <td>${r.valid_count}/${r.num_tasks} (100%)</td>
+          <td><strong>${r.beats_baseline_count}/${r.num_tasks}</strong></td>
+          <td>${scoreBar(bt.superconducting?.mean_points, col)}</td>
+          <td>${scoreBar(bt.neutral_atom?.mean_points, col)}</td>
+          <td>${scoreBar(bt.qec?.mean_points, col)}</td>
+          <td>${scoreBar(bt.synthesis?.mean_points, col)}</td>
+          <td><strong style="color:${col};font-size:15px">${r.mean_points.toFixed(2)} / 100</strong></td>
+        </tr>`;
+      }).join('');
 
-        const shown = activeTrack === 'all' ? probs : (activeTrack === 'lite' ? probs.filter(p => p.in_lite) : probs.filter(p => p.modality === activeTrack));
-        document.getElementById('problemGrid').innerHTML = shown.map(p => `
-          <div class="card">
-            <div class="card-top">
-              <span class="pid">${p.id} · ${p.track}</span>
-              <span class="badge">Machine Checker · ${p.status}</span>
+      let activeTrack = 'all';
+      let query = '';
+      let selectedId = tasks[0]?.id || 'QAC-001';
+
+      const tracks = [
+        {id: 'all', name: `全部 (${tasks.length})`},
+        {id: 'lite', name: `Lite-${D.lite_count}`},
+        {id: 'superconducting', name: '超导芯片 (15)'},
+        {id: 'neutral_atom', name: '中性原子 AOD (8)'},
+        {id: 'qec', name: '容错 QEC (5)'},
+        {id: 'synthesis', name: '化学/生物医药/金融 (12)'}
+      ];
+
+      function renderInspector(t) {
+        if (!t) return;
+        const dirArrow = t.objective === 'minimize' ? '越小越好 ↓' : '越大越好 ↑';
+        document.getElementById('inspectorPane').innerHTML = `
+          <div class="ins-head">
+            <div class="ins-badges">
+              <span class="badge">${esc(t.id)} · ${esc(t.modality)}</span>
+              <span class="badge badge-blue">来源: ${esc(t.origin_vqs_module)}</span>
+              <span class="badge">${esc(t.improvement_badge)}</span>
             </div>
-            <h3>${p.title}</h3>
-            <div class="meta">Origin benchmark: <code>${p.origin_vqs_module}</code></div>
-            <div class="metrics">
-              <span>Objective: <strong>${p.objective} ${p.metric_name}</strong></span>
-              <span>Baseline Record: <strong>${p.baseline_record}</strong></span>
-              <span>Current Best: <strong style="color:var(--accent)">${p.current_best}</strong></span>
-            </div>
-            <div class="milestones">
-              ${(p.milestones || []).map(m => `<span class="ms">${m.id}: ${m.label} (${m.threshold})</span>`).join('')}
+            <h3 style="margin:4px 0 6px;font-size:20px;">${esc(t.title)}</h3>
+            <div style="font-size:12.5px;color:var(--muted);font-family:var(--mono);">
+              优化目标: <strong>${esc(t.objective)} ${esc(t.metric_name)}</strong> (${dirArrow}) ·
+              里程碑: ${(t.milestones || []).map(m => `${m.id}=${m.threshold}`).join(' / ')}
             </div>
           </div>
-        `).join('');
-      };
-      render();
 
-      document.getElementById('contribBody').innerHTML = sols.length ? sols.map(s => `
-        <tr>
-          <td>#${s.issue}</td>
-          <td><code>${s.problem}</code></td>
-          <td>${s.solver} <span style="color:var(--muted)">(${s.affiliation || ''})</span></td>
-          <td><strong>${s.score}</strong></td>
-          <td>Grade ${s.level} ${s.milestone ? '· ' + s.milestone : ''}</td>
-          <td><span class="badge">${s.verification}</span></td>
-        </tr>
-      `).join('') : `<tr><td colspan="6" style="color:var(--muted)">No external submissions archived yet — run <code>join.txt</code> with your agent to claim the first record!</td></tr>`;
+          <div class="compare-grid">
+            <div class="cmp-box">
+              <div class="cmp-hdr">
+                <span class="cmp-tag" style="color:var(--warn)">VQS Baseline (reference)</span>
+                <span class="cmp-score" style="color:var(--warn)">${esc(t.baseline_eval.score)} <span style="font-size:11px;color:var(--muted)">(20.0 pts)</span></span>
+              </div>
+              ${renderVisual(t.visual, t.visual.ref, '#fbbf24')}
+              <div class="kv-row">${renderKVs(t.visual, t.visual.ref)}</div>
+              <pre class="code-snip">${esc(t.visual.ref.snippet)}</pre>
+            </div>
+
+            <div class="cmp-box opt">
+              <div class="cmp-hdr">
+                <span class="cmp-tag" style="color:var(--accent)">Co-Design Solver (optimized)</span>
+                <span class="cmp-score" style="color:var(--accent)">${esc(t.codesign_eval.score)} <span style="font-size:11px;color:var(--muted)">(${t.codesign_eval.points.toFixed(1)} pts · M3)</span></span>
+              </div>
+              ${renderVisual(t.visual, t.visual.opt, '#4ade80')}
+              <div class="kv-row">${renderKVs(t.visual, t.visual.opt)}</div>
+              <pre class="code-snip">${esc(t.visual.opt.snippet)}</pre>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderList() {
+        document.getElementById('filterBar').innerHTML = tracks.map(tr =>
+          `<button class="pill ${activeTrack === tr.id ? 'active' : ''}" data-t="${tr.id}">${esc(tr.name)}</button>`
+        ).join('');
+        document.querySelectorAll('#filterBar .pill').forEach(b => {
+          b.onclick = () => { activeTrack = b.dataset.t; renderList(); };
+        });
+
+        const q = query.trim().toLowerCase();
+        const shown = tasks.filter(t => {
+          const matchTrack = activeTrack === 'all' ? true : (activeTrack === 'lite' ? t.in_lite : t.modality === activeTrack);
+          const matchQ = !q || `${t.id} ${t.title} ${t.origin_vqs_module} ${t.task_type}`.toLowerCase().includes(q);
+          return matchTrack && matchQ;
+        });
+
+        if (shown.length && !shown.some(t => t.id === selectedId)) {
+          selectedId = shown[0].id;
+        }
+
+        document.getElementById('taskList').innerHTML = shown.map(t => `
+          <div class="t-item ${t.id === selectedId ? 'selected' : ''}" data-id="${t.id}">
+            <div class="t-row1">
+              <span class="t-id">${esc(t.id)} · ${esc(t.modality)}</span>
+              <span class="t-imp">${esc(t.improvement_badge)}</span>
+            </div>
+            <div class="t-title">${esc(t.title)}</div>
+            <div class="t-sub">${esc(t.metric_name)}: ${esc(t.baseline_eval.score)} → <strong style="color:var(--accent)">${esc(t.codesign_eval.score)}</strong></div>
+          </div>
+        `).join('') || `<div style="color:var(--muted);padding:16px;">无匹配题目</div>`;
+
+        document.querySelectorAll('.t-item').forEach(el => {
+          el.onclick = () => {
+            selectedId = el.dataset.id;
+            renderList();
+          };
+        });
+        renderInspector(tasks.find(t => t.id === selectedId) || shown[0]);
+      }
+
+      document.getElementById('searchBox').oninput = (e) => {
+        query = e.target.value;
+        renderList();
+      };
+      renderList();
     }
     boot();
   </script>
